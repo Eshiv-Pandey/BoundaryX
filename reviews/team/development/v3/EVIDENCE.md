@@ -1,0 +1,1 @@
+V3 preserves the v2 corrections and clarifies the latency task identifier and explicit no-probe state. Evidence described for representation examples is proposed unless a capture is specifically included; no new protocol execution is implied.

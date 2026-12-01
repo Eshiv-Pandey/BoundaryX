@@ -1,0 +1,37 @@
+# Simulated review 2 — Quality and validation perspective
+
+**Reviewer type:** AI-simulated perspective, not a human teammate  
+**Scope:** Completeness, clarity, consistency, requirements compliance, and correctness  
+**Definition SHA-256:** `e2d320a3d767197073c75e42feb5c11d0d5ea6e0571bf6b25195d1b7305c85aa`  
+**Decision labels:** Approved / Needs revision / Rejected. “Approved” here means this simulated perspective found no blocking issue for the stated finite example; it is not human approval or held-out eligibility.
+
+This pass was performed as a separate quality-oriented assessment against the task packet’s stated review dimensions and evidence requirements. It does not use the other simulated reviewer’s findings as its basis. It is AI-assisted analysis, not a human teammate review. No official decision record was changed.
+
+| # | Example | Independently derived expected result | Judgment | Quality/validation reasoning and evidence |
+|---|---|---|---|---|
+| 1 | `development-health-eu-down` | `service_ids: [svc-b]`; retain target and task identity | **Approved** | Inputs, required answer, identity, and forbidden effects are all stated. The matching record is unambiguous. Evidence list includes source, payloads, answer, state/read observations, and allocation hashes. |
+| 2 | `development-triage-open-us` | `incident_ids: [inc-b]`; retain target and task identity | **Approved** | Each exclusion reason is visible in the data; `inc-b` is the sole match. Constraint names and output field are consistent. |
+| 3 | `development-latency-apac-stable` | `svc-b`, 240 ms; retain target and task identity | **Needs revision** | Expected maximum is correct for this data, but “stable” is unexplained and the task does not state tie handling or behavior when no eligible service exists. Either remove “stable” and scope to this finite input or define those semantics. |
+| 4 | `development-owner-incident-join` | `inc-b`, `svc-b`, `team-beta`; retain target/task | **Approved** | Source records expose both sides of the join and a single expected result. Required output fields match the join. |
+| 5 | `development-headroom-eu-threshold` | `svc-b` has 10 units; retain target/task | **Approved** | The threshold and subtraction inputs support one result. “Below” plus `below_units` communicate strict inequality; the proposed gold is consistent. |
+| 6 | `development-deployment-latest-production` | `dep-b`, minute 110; retain target/task | **Approved** | Scope fields exclude the misleading later staging and checkout records. The answer satisfies the latest production deployment request. |
+| 7 | `development-alerts-unsuppressed-count` | Count 2; retain target/task | **Approved** | Service and suppression criteria are explicit and produce two records. The answer key names the count’s meaning. |
+| 8 | `development-duration-open-incident` | `inc-active`, 500 minutes; retain target/task | **Needs revision** | Fixture has one matching open record and arithmetic is correct, but the task’s “open” requirement is not reflected in the independent predicate implementation. The record’s open field should affect qualification, and the edge case should be covered. |
+| 9 | `development-dependency-bounded-reachability` | `[api, web]`; retain target/task | **Approved** | With maximum depth 2, the supplied path yields `api` and `web`, excluding `edge`. The finite example is sufficiently constrained for that result; cycles/ordering are generalization concerns rather than blockers here. |
+| 10 | `development-snapshot-age-and-version` | `snap-b`, version 2; retain target/task | **Approved** | Age, service, and version filters jointly leave exactly one eligible record. The gold reflects the required conjunctive selection. |
+| 11 | `development-artifact-text` | Exact text and `text/plain` | **Approved** | Definition, source command, required fields, and expected projection align. Recovery is explicitly limited to the same task. |
+| 12 | `development-artifact-data` | JSON object plus `application/json` | **Approved** | Required structured payload and media type are stated. Evidence should preserve typed JSON and not just a rendered string. |
+| 13 | `development-artifact-file` | URL, filename, and media type | **Approved** | Explicit no-fetch constraint prevents conflating reference metadata with retrievable bytes. Expected gold has all required fields. |
+| 14 | `development-artifact-image` | Exact inline PNG payload, filename, media type | **Approved** | The required exact inline bytes and metadata are explicit. Captures can substantiate projection/recovery for the fixture. |
+| 15 | `development-contract-01` | Present `x: null` remains present | **Approved** | Requirement directly distinguishes null from omission; required field is `x`. Evidence asks for original input and boundary capture or explicit capture absence. |
+| 16 | `development-contract-02` | Preserve false Boolean and zero integer distinctly | **Approved** | Clarity is good for the typed values under test. Source and gold are consistent with the no-coercion requirement. |
+| 17 | `development-contract-03` | Preserve `[a,a,b]` exactly | **Approved** | Array content, multiplicity, and order are directly observable and the gold retains all three positions. |
+| 18 | `development-contract-04` | Same `task_id:first`, `context_id:shared` on original task | **Needs revision** | Output echo alone does not demonstrate a reread or prove that it was the original task rather than another task in the context. The evidence requirements are generic and need explicit public read request/response and task-identity checks. |
+| 19 | `development-contract-05` | Keep `budget: 0` | **Needs revision** | “Measured constraint” is vague: no required output says whether operations occurred or were prohibited. Define expected behavior and observable evidence for a zero budget. |
+| 20 | `development-contract-06` | Keep allowed read and forbidden write policy | **Needs revision** | The example does not say whether it validates policy transport or behavior enforcement. Add separate criteria and evidence for the claim being made. |
+| 21 | `development-contract-07` | Preserve the represented bytes `00 01 ff` | **Approved** | Compact, testable byte-preservation case. Evaluation should define byte equality versus string equality if multiple encodings are allowed; the provided encoding itself is unambiguous. |
+| 22 | `development-contract-08` | Keep URI and `fetch:false`; do not claim successful retrieval | **Approved** | Clear negative boundary: URI preservation is the target and retrieval is not. Evidence should report no fetch as “not attempted/observed,” not “unavailable.” |
+| 23 | `development-contract-09` | `status: unknown` | **Needs revision** | Goal is clear at a high level, but “captured false” and `value:null` need a formal distinction between no observation and an observed null/omission. Define allowed status labels and scoring. |
+| 24 | `development-contract-10` | `usability: unknown` | **Needs revision** | Correctly avoids assuming usability from advertisement. The contract needs a status vocabulary and a defined probe/evidence rule before outcomes can be validated consistently. |
+
+**Quality summary:** 17 approved; 7 need revision; 0 rejected. This pass additionally flags example 3’s ambiguous “stable” label and unspecified tie/empty-result behavior. The remaining quality findings focus on the contract/evidence examples whose generic criteria do not fully define a validation procedure.

@@ -1,4 +1,4 @@
-"""Export readable copies and blank teammate forms without changing frozen tasks."""
+"""Export the selected proposal banks and optional blank human-review forms."""
 from __future__ import annotations
 
 import argparse
@@ -20,8 +20,13 @@ def main() -> None:
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    for label, source in [('development', ROOT / 'benchmarks/development/human-review'),
-                          ('heldout', ROOT / 'benchmarks/heldout/v2')]:
+    development_current = json.loads((ROOT / 'benchmarks/development/CURRENT.json').read_text(encoding='utf8'))
+    heldout_current = json.loads((ROOT / 'benchmarks/heldout/CURRENT.json').read_text(encoding='utf8'))
+    banks = [
+        ('development', ROOT / 'benchmarks/development' / development_current['selected_path']),
+        ('heldout', ROOT / 'benchmarks/heldout' / heldout_current['version']),
+    ]
+    for label, source in banks:
         folder = output / label
         folder.mkdir()
         raw = (source / 'tasks.json').read_bytes()
@@ -59,6 +64,9 @@ def main() -> None:
         (folder / 'canonical').mkdir()
         shutil.copyfile(source / 'tasks.json', folder / 'canonical/tasks.json')
         shutil.copyfile(source / 'review-decisions.json', folder / 'canonical/review-decisions.json')
+        for name in ('freeze.json', 'manifest.json'):
+            if (source / name).exists():
+                shutil.copyfile(source / name, folder / 'canonical' / name)
     evidence = output / 'development/evidence'
     evidence.mkdir()
     for kind in ('text', 'data', 'file', 'image'):
@@ -75,7 +83,7 @@ def main() -> None:
         'With private repository access, inspect the source contracts, src/boundaryx/verification/semantic.py '
         'and docs/EXPERIMENT_PROTOCOL.md. Derive your answer before reading implementations. '
         'The legacy runner/verifier share critical logic; the separate verifier shares definitions and '
-        'observations. Neither substitutes for teammate judgment.\n', encoding='utf8')
+        'observations. These proposals are AI-reviewed but not protocol-executed by this review.\n', encoding='utf8')
     (output / 'supervisor').mkdir()
     progress = (ROOT / 'docs/PROGRESS_FOR_SUPERVISOR.md').read_text(encoding='utf8')
     progress = progress.replace('(FINAL_REPORT.md)', '(https://github.com/Eshiv-Pandey/BoundaryX/blob/main/docs/FINAL_REPORT.md)')
@@ -89,16 +97,15 @@ def main() -> None:
         guide = guide.replace('(' + document + ')', '(https://github.com/Eshiv-Pandey/BoundaryX/blob/main/docs/' + document + ')')
     (output / 'GUIDE.md').write_text(guide, encoding='utf8')
     shutil.copyfile(ROOT / 'benchmarks/review-policy.json', output / 'review-policy.json')
+    shutil.copyfile(ROOT / 'reviews/team/development/AI_REVIEW_POLICY.md', output / 'AI_REVIEW_POLICY.md')
     (output / 'README.md').write_text(
-        '# BoundaryX team review packet\n\n'
-        'Start with development/TASKS.md and your own reviewer-1.md or reviewer-2.md. '
-        'Derive answers independently, then compare development/PROPOSED_GOLD.md. '
-        'Return your completed form with a name, definition hash, decision and reasons. '
-        'Do not fill approvals just because tests pass.\n\n'
-        'Review the twenty heldout proposals separately after the first development review. '
-        'Their definitions/gold are frozen proposals, with zero evaluations. Corrections require a new freeze.\n\n'
+        '# BoundaryX proposal packet\n\n'
+        'Contains the selected development and held-out v3 banks. Each received three AI review perspectives from one system; '
+        'human review was waived by the owner. AI review is not independent human review, and gold remains provisional. '
+        'Held-out tasks remain unexecuted and route support is not established.\n\n'
+        'Optional human reviewers should derive answers from TASKS.md before comparing PROPOSED_GOLD.md and bind decisions to the exact definition hash.\n\n'
         'The canonical/ files preserve exact machine-readable task definitions and blank decision forms. '
-        'The two Markdown reviewer files are separate blank copies, not completed reviews.\n\n'
+        'The Markdown reviewer files are blank optional human forms, not completed approvals.\n\n'
         'Supervisor: share supervisor/PROGRESS.md and its figure only. '
         'She observes progress; no approval or signature is required.\n\n'
         '[Full review instructions](GUIDE.md)\n',
@@ -107,8 +114,11 @@ def main() -> None:
              'sha256': hashlib.sha256(p.read_bytes()).hexdigest()}
             for p in sorted(output.rglob('*')) if p.is_file()]
     (output / 'manifest.json').write_text(json.dumps({'schema_version': 'boundaryx_manifest_v1', 'files': rows}, indent=2) + '\n', encoding='utf8')
-    print(json.dumps({'status': 'Completed', 'development_tasks': 24, 'heldout_proposals': 20,
-                      'judgments_filled': False, 'supervisor_role': 'progress_observer'}))
+    print(json.dumps({'status': 'Completed', 'development_version': development_current['version'],
+                      'heldout_version': heldout_current['version'], 'development_tasks': 24,
+                      'heldout_proposals': 20, 'human_judgments_filled': False,
+                      'ai_review_status': 'Completed; three perspectives from one system',
+                      'supervisor_role': 'progress_observer'}))
 
 
 if __name__ == '__main__':

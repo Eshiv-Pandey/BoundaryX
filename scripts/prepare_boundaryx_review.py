@@ -1,4 +1,4 @@
-"""Prepare provisional review materials. This never executes an evaluation."""
+"""Legacy v1 review-bank builder. Never run over an existing frozen proposal bank."""
 from datetime import datetime, timezone
 from fractions import Fraction
 import json
@@ -26,6 +26,9 @@ def blank_review():
 
 
 def main():
+    frozen_v1 = ROOT / 'benchmarks/development/human-review/tasks.json'
+    if frozen_v1.exists():
+        raise SystemExit('Refusing to overwrite the preserved v1 review bank; use the selected version under benchmarks/development/CURRENT.json.')
     bank = read(ROOT / 'benchmark/loss-v1/development-cases.json')
     examples = []
     for case in bank['cases']:
