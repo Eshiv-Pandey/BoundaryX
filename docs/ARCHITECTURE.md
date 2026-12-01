@@ -8,11 +8,13 @@ Frozen task/gold proposal, source, sent, received, receiver output and raw publi
 
 `execution` and the CLI orchestrate unchanged versioned runners. `metrics` and `recovery` reuse the historical measurement engine and repair lattice. `verification/semantic.py` is a separate SQLite implementation of the ten original source contracts. `verification/independent.py` independently checks source identity, expected answers, actual wire hashes, received payloads, required artifact fields and same-task recovery; it enumerates the declared repair universe separately. It imports no legacy scoring/receiver/gold computation. Definitions, JSON/SQLite infrastructure and captured observations remain shared; this is not independent task design or human scientific review.
 
+`tasks/heldout_reference.py` implements deterministic reference answers for the current 20 held-out contract families without consulting proposed gold. The CLI and stdio adapter bind requests to the selected frozen task hash. The loopback runner executed this endpoint through the selected A2A/MCP bridge routes for 80 task-route cells; all matched the reference. This qualifies the finite deterministic receiver path only, not live LLM performance or general route support. See `docs/HELDOUT_EXECUTION.md`.
+
 ```text
 src/boundaryx/{core,protocols,adapters,tasks,execution,verification,metrics,recovery,reporting}
 src/interoperability/            historical API and finite-core compatibility
-benchmarks/development/          review package
-benchmarks/heldout/v2/           frozen new proposals, review/evaluation pending
+benchmarks/development/v3/       current AI-reviewed proposal bank; gold remains provisional
+benchmarks/heldout/v3/           current AI-reviewed proposals; exploratory deterministic qualification only
 benchmarks/schemas/              task contract schemas
 benchmark/ and runs/             selected historical definitions/evidence
 results/development/             new execution and verification

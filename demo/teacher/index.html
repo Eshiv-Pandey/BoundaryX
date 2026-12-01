@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A clear, evidence-linked overview of the BoundaryX interoperability research project.">
+  <title>BoundaryX — Research Overview</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to project overview</a>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="BoundaryX home">Boundary<span>X</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#project">Project</a>
+      <a href="#results">Results</a>
+      <a href="#limits">Limitations</a>
+      <button class="print-button" type="button" onclick="window.print()">Print</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">RESEARCH PROJECT · UPDATED 2 DECEMBER 2026</p>
+        <h1 id="hero-title">When AI agents cross systems, what gets lost?</h1>
+        <p class="hero-lede">BoundaryX studies whether information, task meaning, constraints, capabilities, and files survive when agents communicate through different protocols and software bridges.</p>
+        <a class="primary-link" href="#results">Explore the results <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-note">
+        <p class="note-label">The central idea</p>
+        <p>A task can appear to finish while the receiving system has lost details needed to use the result safely.</p>
+        <div class="pathline" aria-label="Task travels through a bridge and is checked">
+          <span>Task</span><i></i><span>Bridge</span><i></i><span>Check</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section project-section" id="project" aria-labelledby="project-title">
+      <div class="section-heading">
+        <p class="eyebrow">01 · THE PROJECT</p>
+        <h2 id="project-title">A controlled way to inspect handoffs</h2>
+        <p>BoundaryX sends defined tasks through agent communication routes, records what arrives, and compares the result with the original requirements.</p>
+      </div>
+      <div class="steps" aria-label="Project workflow">
+        <article class="step-card"><span class="step-number">01</span><h3>Define a task</h3><p>Specify the data, target, identity, constraints, and expected result.</p></article>
+        <article class="step-card"><span class="step-number">02</span><h3>Send it across</h3><p>Use native A2A or an MCP bridge to carry the task between systems.</p></article>
+        <article class="step-card"><span class="step-number">03</span><h3>Compare evidence</h3><p>Check the final task, returned data, artifacts, and recovery reads.</p></article>
+      </div>
+      <p class="definition"><strong>A2A</strong> is a protocol for agent-to-agent communication. <strong>MCP</strong> is a protocol for connecting applications to tools and data.</p>
+    </section>
+
+    <section class="section results-section" id="results" aria-labelledby="results-title">
+      <div class="section-heading">
+        <p class="eyebrow">02 · VERIFIED EVIDENCE</p>
+        <h2 id="results-title">What the current runs show</h2>
+        <p>These are finite, recorded experiments. Each result below links to its saved evidence and states what it can support.</p>
+      </div>
+      <div class="metric-grid">
+        <article class="metric-card metric-primary">
+          <p class="metric-label">Deterministic route evaluation</p>
+          <p class="metric-value">80<span>/80</span></p>
+          <p class="metric-caption">task-route checks passed across four routes</p>
+          <a href="../../results/development/heldout-protocol-v3-ai-exploratory-004/results.json">Open run summary</a>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label">External reproduction</p>
+          <p class="metric-value">11<span>/11</span></p>
+          <p class="metric-caption">fresh reproduction stages passed</p>
+          <a href="../../docs/EXTERNAL_REPRODUCTION_002.md">Read reproduction report</a>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label">Local model payloads</p>
+          <p class="metric-value">5<span>/5</span></p>
+          <p class="metric-caption">model responses delivered and read back intact</p>
+          <a href="../../results/development/live-llm-qwen3-1.7b-a2a-pilot-003/summary.json">Open pilot summary</a>
+        </article>
+      </div>
+
+      <div class="finding-grid">
+        <article class="finding-card">
+          <p class="finding-kicker">ARTIFACT HANDOFF</p>
+          <h3>Recovery restored the required file details</h3>
+          <p>In the recorded artifact cases, the typed bridge initially retained 5 of 50 required fields. A permitted raw read of the same task restored all 50 fields in 20 of 20 eligible recoveries.</p>
+          <a href="../benchmark-v2/index.html">Inspect artifact evidence</a>
+        </article>
+        <article class="finding-card">
+          <p class="finding-kicker">LOCAL MODEL PILOT</p>
+          <h3>Transport passed; task answers did not</h3>
+          <p>A local Qwen3 1.7B model sent five responses through native A2A. All five payloads returned unchanged; 0 of 5 answers matched the proposed task gold.</p>
+          <a href="../../docs/LIVE_LLM_PILOT_001.md">Read pilot and caveats</a>
+        </article>
+      </div>
+      <p class="evidence-note"><strong>Important:</strong> The 80/80 run used a deterministic reference receiver, not an LLM. The pilot gold is proposed and has not been approved by human reviewers for the current task-bank version.</p>
+    </section>
+
+    <section class="section limits-section" id="limits" aria-labelledby="limits-title">
+      <div class="section-heading">
+        <p class="eyebrow">03 · HOW TO READ THE RESULTS</p>
+        <h2 id="limits-title">What is known—and what remains open</h2>
+        <p>Showing the limits is part of the result. It keeps the project’s claims aligned with its evidence.</p>
+      </div>
+      <div class="status-table-wrap">
+        <table>
+          <thead><tr><th scope="col">Question</th><th scope="col">Current status</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Do the recorded protocol routes preserve these defined task contracts?</th><td><span class="status status-evidence">Measured</span></td><td>80 of 80 deterministic reference checks passed in this finite bank.</td></tr>
+            <tr><th scope="row">Can a local model answer these task examples?</th><td><span class="status status-limited">Early pilot</span></td><td>Five-task pilot; 0 of 5 answers matched proposed gold.</td></tr>
+            <tr><th scope="row">Is current v3 gold human-approved?</th><td><span class="status status-open">No</span></td><td>Current development and held-out gold remains provisional.</td></tr>
+            <tr><th scope="row">Does this establish broad real-world LLM performance?</th><td><span class="status status-open">Not established</span></td><td>More task-solving agent and live-application evaluation is needed.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="next-box">
+        <div><p class="eyebrow">NEXT RESEARCH STEP</p><h3>Evaluate a task-solving agent through the bridges</h3></div>
+        <p>Connect the local model to a receiver or tool flow that actually solves tasks. Then measure answer correctness separately from transport, state changes, and artifact handling using development tasks first.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><a class="wordmark" href="#top">Boundary<span>X</span></a><p>Benchmarking interoperability across agent boundaries</p></div>
+    <div class="footer-links"><a href="../../docs/PROJECT_STATUS_SUMMARY.md">Project status</a><a href="../../docs/FINAL_REPORT.md">Full research report</a><a href="../../docs/HELDOUT_EXECUTION.md">Evaluation details</a><a href="README.md">How to open this UI</a></div>
+    <p class="footer-small">Research evidence overview · No experiment is started by this page.</p>
+  </footer>
+</body>
+</html>
