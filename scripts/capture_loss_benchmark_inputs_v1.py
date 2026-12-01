@@ -5,6 +5,7 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import sys
@@ -95,12 +96,13 @@ def no_links_below(root: Path, candidate: Path) -> None:
 
 def prepare_output(output: Path) -> Path:
     """Validate the intended absolute target before any allocation mutation."""
-    absolute = output.absolute()
+    # Normalize lexical dot segments, but retain valid Windows 8.3 aliases.
+    # Path.resolve() expands those aliases to long names, so comparing its
+    # result textually with the explicit path incorrectly rejects valid paths.
+    absolute = Path(os.path.abspath(output))
     reject_link_ancestors(absolute)
     if absolute.exists():
         raise FileExistsError("portable output already exists: " + str(absolute))
-    if absolute.resolve(strict=False) != absolute:
-        raise ValueError("output path must resolve to its explicit absolute target")
     return absolute
 
 

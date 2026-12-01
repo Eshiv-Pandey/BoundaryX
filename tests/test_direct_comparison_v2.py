@@ -97,7 +97,7 @@ class DirectComparisonHarnessTests(unittest.TestCase):
         with patch.object(benchmark, 'replay_benchmark', side_effect=AssertionError('old replay used')):
             result = comparison.replay(self.bundle, target)
         self.assertEqual(result['status'], 'passed')
-        self.assertEqual(result['source_package'], str(self.bundle / 'source/interoperability'))
+        self.assertEqual(Path(result['source_package']).resolve(), (self.bundle / 'source/interoperability').resolve())
         self.assertEqual(result['verification']['checker'], comparison.CHECKER)
         self.assertEqual(result['verification']['certificate_jobs_bound'], 6)
         for first, repeated in zip(self.rows(), self.rows(target)):

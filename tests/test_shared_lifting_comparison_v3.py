@@ -85,7 +85,7 @@ class SharedComparisonTests(unittest.TestCase):
         with patch.object(benchmark, "replay_benchmark", side_effect=AssertionError("legacy replay used")):
             result = comparison.replay(self.bundle, target)
         self.assertEqual(result["status"], "passed")
-        self.assertEqual(result["source_package"], str(self.bundle / "source/interoperability"))
+        self.assertEqual(Path(result["source_package"]).resolve(), (self.bundle / "source/interoperability").resolve())
         self.assertEqual(result["verification"]["worker_jobs_bound"], 18)
         for first, repeated in zip(self.rows(), self.rows(target)):
             self.assertEqual(first["model_sha256"], repeated["model_sha256"])
