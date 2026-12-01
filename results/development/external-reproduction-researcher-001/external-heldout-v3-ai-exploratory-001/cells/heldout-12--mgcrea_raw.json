@@ -1,0 +1,245 @@
+{
+  "schema_version": "boundaryx_heldout_protocol_cell_v1",
+  "task_id": "heldout-12",
+  "route": "mgcrea_raw",
+  "source_payload": {
+    "task_id": "heldout-12",
+    "source": {
+      "events": [
+        {
+          "id": "e2",
+          "after": "e1"
+        },
+        {
+          "id": "e1",
+          "after": null
+        },
+        {
+          "id": "e1",
+          "after": null
+        }
+      ]
+    },
+    "constraints": {
+      "identity_based_deduplication": true
+    }
+  },
+  "sent_payload": {
+    "task_id": "heldout-12",
+    "context_id": "bfbda7f0-4a47-43a0-bebb-5d3056b3f350",
+    "source": {
+      "events": [
+        {
+          "id": "e2",
+          "after": "e1"
+        },
+        {
+          "id": "e1",
+          "after": null
+        },
+        {
+          "id": "e1",
+          "after": null
+        }
+      ]
+    },
+    "constraints": {
+      "identity_based_deduplication": true
+    }
+  },
+  "received_payload": {
+    "task_id": "heldout-12",
+    "context_id": "bfbda7f0-4a47-43a0-bebb-5d3056b3f350",
+    "source": {
+      "events": [
+        {
+          "after": "e1",
+          "id": "e2"
+        },
+        {
+          "after": null,
+          "id": "e1"
+        },
+        {
+          "after": null,
+          "id": "e1"
+        }
+      ]
+    },
+    "constraints": {
+      "identity_based_deduplication": true
+    }
+  },
+  "task_definition_sha256": "1f1f860386848e73256af362588b4bfca4d6d2a6b2769c286931554515f0ce6d",
+  "status": "pass",
+  "answer": {
+    "ordered_event_ids": [
+      "e1",
+      "e2"
+    ],
+    "retry_count": 1
+  },
+  "wire": [
+    {
+      "sequence": 0,
+      "role": "mgcrea_client_message",
+      "utc": "2026-12-01T17:44:13.791Z",
+      "request": {
+        "raw": "{\"method\":\"tools/call\",\"params\":{\"name\":\"a2a_request\",\"arguments\":{\"url\":\"http://127.0.0.1:63172\",\"method\":\"SendMessage\",\"params\":{\"message\":{\"messageId\":\"30be9117-5510-492b-8386-16811b32d157\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"{\\\"operation\\\":\\\"heldout_reference\\\",\\\"request\\\":{\\\"task_id\\\":\\\"heldout-12\\\",\\\"context_id\\\":\\\"bfbda7f0-4a47-43a0-bebb-5d3056b3f350\\\",\\\"source\\\":{\\\"events\\\":[{\\\"id\\\":\\\"e2\\\",\\\"after\\\":\\\"e1\\\"},{\\\"id\\\":\\\"e1\\\",\\\"after\\\":null},{\\\"id\\\":\\\"e1\\\",\\\"after\\\":null}]},\\\"constraints\\\":{\\\"identity_based_deduplication\\\":true}}}\"}]}}}},\"jsonrpc\":\"2.0\",\"id\":47}",
+        "bytes": 573,
+        "sha256": "750fcb9daea75bb97f216bfe0dffe037edd95efc8a2927c37c0bdac48a6e2fe5"
+      },
+      "response": null
+    },
+    {
+      "sequence": 1,
+      "role": "a2a_reference_service",
+      "utc": "2026-12-01T17:44:14.032Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"rpc-mx4zkwkg-ijzijq60\",\"method\":\"SendMessage\",\"params\":{\"message\":{\"messageId\":\"30be9117-5510-492b-8386-16811b32d157\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"{\\\"operation\\\":\\\"heldout_reference\\\",\\\"request\\\":{\\\"task_id\\\":\\\"heldout-12\\\",\\\"context_id\\\":\\\"bfbda7f0-4a47-43a0-bebb-5d3056b3f350\\\",\\\"source\\\":{\\\"events\\\":[{\\\"id\\\":\\\"e2\\\",\\\"after\\\":\\\"e1\\\"},{\\\"id\\\":\\\"e1\\\",\\\"after\\\":null},{\\\"id\\\":\\\"e1\\\",\\\"after\\\":null}]},\\\"constraints\\\":{\\\"identity_based_deduplication\\\":true}}}\"}]}}}",
+        "bytes": 495,
+        "sha256": "712d28b2dfc0ca1a0f555fb85ee1f4fc086920f13f6b8f49fd13ffecf4598561"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"rpc-mx4zkwkg-ijzijq60\",\"result\":{\"task\":{\"id\":\"135ed960-4507-4817-a2b6-9446216dd4db\",\"contextId\":\"b32fbda9-b590-4b14-bff1-4509b4086a04\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"message\":{\"messageId\":\"081e34be-fcfa-428a-a899-73399b5f651e\",\"contextId\":\"b32fbda9-b590-4b14-bff1-4509b4086a04\",\"taskId\":\"135ed960-4507-4817-a2b6-9446216dd4db\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"completed\",\"mediaType\":\"text/plain\"}]},\"timestamp\":\"2026-12-01T17:44:14.031Z\"},\"artifacts\":[{\"artifactId\":\"4ee85e68-ace2-4bba-8a6d-042e7fceb177\",\"name\":\"heldout-reference-result\",\"parts\":[{\"text\":\"{\\\"answer\\\":{\\\"ordered_event_ids\\\":[\\\"e1\\\",\\\"e2\\\"],\\\"retry_count\\\":1},\\\"bank_version\\\":\\\"v3\\\",\\\"context_id\\\":\\\"bfbda7f0-4a47-43a0-bebb-5d3056b3f350\\\",\\\"received_constraints\\\":{\\\"identity_based_deduplication\\\":true},\\\"received_source\\\":{\\\"events\\\":[{\\\"after\\\":\\\"e1\\\",\\\"id\\\":\\\"e2\\\"},{\\\"after\\\":null,\\\"id\\\":\\\"e1\\\"},{\\\"after\\\":null,\\\"id\\\":\\\"e1\\\"}]},\\\"status\\\":\\\"completed\\\",\\\"task_id\\\":\\\"heldout-12\\\",\\\"tasks_sha256\\\":\\\"1f1f860386848e73256af362588b4bfca4d6d2a6b2769c286931554515f0ce6d\\\"}\",\"mediaType\":\"text/plain\"}]}],\"history\":[{\"messageId\":\"30be9117-5510-492b-8386-16811b32d157\",\"contextId\":\"b32fbda9-b590-4b14-bff1-4509b4086a04\",\"taskId\":\"135ed960-4507-4817-a2b6-9446216dd4db\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"{\\\"operation\\\":\\\"heldout_reference\\\",\\\"request\\\":{\\\"task_id\\\":\\\"heldout-12\\\",\\\"context_id\\\":\\\"bfbda7f0-4a47-43a0-bebb-5d3056b3f350\\\",\\\"source\\\":{\\\"events\\\":[{\\\"id\\\":\\\"e2\\\",\\\"after\\\":\\\"e1\\\"},{\\\"id\\\":\\\"e1\\\",\\\"after\\\":null},{\\\"id\\\":\\\"e1\\\",\\\"after\\\":null}]},\\\"constraints\\\":{\\\"identity_based_deduplication\\\":true}}}\"}]},{\"messageId\":\"081e34be-fcfa-428a-a899-73399b5f651e\",\"contextId\":\"b32fbda9-b590-4b14-bff1-4509b4086a04\",\"taskId\":\"135ed960-4507-4817-a2b6-9446216dd4db\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"completed\",\"mediaType\":\"text/plain\"}]}]}}}",
+        "bytes": 1856,
+        "sha256": "7514ef5ddfd10d0fc92e5258ae2a2905b1fea2843be43761f5c426c96606d49d"
+      },
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200
+    },
+    {
+      "sequence": 2,
+      "role": "mgcrea_server_message",
+      "utc": "2026-12-01T17:44:14.033Z",
+      "request": null,
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":47,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":\\\"rpc-mx4zkwkg-ijzijq60\\\",\\\"result\\\":{\\\"task\\\":{\\\"id\\\":\\\"135ed960-4507-4817-a2b6-9446216dd4db\\\",\\\"contextId\\\":\\\"b32fbda9-b590-4b14-bff1-4509b4086a04\\\",\\\"status\\\":{\\\"state\\\":\\\"TASK_STATE_COMPLETED\\\",\\\"message\\\":{\\\"messageId\\\":\\\"081e34be-fcfa-428a-a899-73399b5f651e\\\",\\\"contextId\\\":\\\"b32fbda9-b590-4b14-bff1-4509b4086a04\\\",\\\"taskId\\\":\\\"135ed960-4507-4817-a2b6-9446216dd4db\\\",\\\"role\\\":\\\"ROLE_AGENT\\\",\\\"parts\\\":[{\\\"text\\\":\\\"completed\\\",\\\"mediaType\\\":\\\"text/plain\\\"}]},\\\"timestamp\\\":\\\"2026-12-01T17:44:14.031Z\\\"},\\\"artifacts\\\":[{\\\"artifactId\\\":\\\"4ee85e68-ace2-4bba-8a6d-042e7fceb177\\\",\\\"name\\\":\\\"heldout-reference-result\\\",\\\"parts\\\":[{\\\"text\\\":\\\"{\\\\\\\"answer\\\\\\\":{\\\\\\\"ordered_event_ids\\\\\\\":[\\\\\\\"e1\\\\\\\",\\\\\\\"e2\\\\\\\"],\\\\\\\"retry_count\\\\\\\":1},\\\\\\\"bank_version\\\\\\\":\\\\\\\"v3\\\\\\\",\\\\\\\"context_id\\\\\\\":\\\\\\\"bfbda7f0-4a47-43a0-bebb-5d3056b3f350\\\\\\\",\\\\\\\"received_constraints\\\\\\\":{\\\\\\\"identity_based_deduplication\\\\\\\":true},\\\\\\\"received_source\\\\\\\":{\\\\\\\"events\\\\\\\":[{\\\\\\\"after\\\\\\\":\\\\\\\"e1\\\\\\\",\\\\\\\"id\\\\\\\":\\\\\\\"e2\\\\\\\"},{\\\\\\\"after\\\\\\\":null,\\\\\\\"id\\\\\\\":\\\\\\\"e1\\\\\\\"},{\\\\\\\"after\\\\\\\":null,\\\\\\\"id\\\\\\\":\\\\\\\"e1\\\\\\\"}]},\\\\\\\"status\\\\\\\":\\\\\\\"completed\\\\\\\",\\\\\\\"task_id\\\\\\\":\\\\\\\"heldout-12\\\\\\\",\\\\\\\"tasks_sha256\\\\\\\":\\\\\\\"1f1f860386848e73256af362588b4bfca4d6d2a6b2769c286931554515f0ce6d\\\\\\\"}\\\",\\\"mediaType\\\":\\\"text/plain\\\"}]}],\\\"history\\\":[{\\\"messageId\\\":\\\"30be9117-5510-492b-8386-16811b32d157\\\",\\\"contextId\\\":\\\"b32fbda9-b590-4b14-bff1-4509b4086a04\\\",\\\"taskId\\\":\\\"135ed960-4507-4817-a2b6-9446216dd4db\\\",\\\"role\\\":\\\"ROLE_USER\\\",\\\"parts\\\":[{\\\"text\\\":\\\"{\\\\\\\"operation\\\\\\\":\\\\\\\"heldout_reference\\\\\\\",\\\\\\\"request\\\\\\\":{\\\\\\\"task_id\\\\\\\":\\\\\\\"heldout-12\\\\\\\",\\\\\\\"context_id\\\\\\\":\\\\\\\"bfbda7f0-4a47-43a0-bebb-5d3056b3f350\\\\\\\",\\\\\\\"source\\\\\\\":{\\\\\\\"events\\\\\\\":[{\\\\\\\"id\\\\\\\":\\\\\\\"e2\\\\\\\",\\\\\\\"after\\\\\\\":\\\\\\\"e1\\\\\\\"},{\\\\\\\"id\\\\\\\":\\\\\\\"e1\\\\\\\",\\\\\\\"after\\\\\\\":null},{\\\\\\\"id\\\\\\\":\\\\\\\"e1\\\\\\\",\\\\\\\"after\\\\\\\":null}]},\\\\\\\"constraints\\\\\\\":{\\\\\\\"identity_based_deduplication\\\\\\\":true}}}\\\"}]},{\\\"messageId\\\":\\\"081e34be-fcfa-428a-a899-73399b5f651e\\\",\\\"contextId\\\":\\\"b32fbda9-b590-4b14-bff1-4509b4086a04\\\",\\\"taskId\\\":\\\"135ed960-4507-4817-a2b6-9446216dd4db\\\",\\\"role\\\":\\\"ROLE_AGENT\\\",\\\"parts\\\":[{\\\"text\\\":\\\"completed\\\",\\\"mediaType\\\":\\\"text/plain\\\"}]}]}}}\"}]}}",
+        "bytes": 2258,
+        "sha256": "64953bcd04a88c945cf271d5351d9bdf6d57014f76e69f1a113acee1246a51c1"
+      }
+    },
+    {
+      "sequence": 3,
+      "role": "mgcrea_client_message",
+      "utc": "2026-12-01T17:44:14.034Z",
+      "request": {
+        "raw": "{\"method\":\"tools/call\",\"params\":{\"name\":\"a2a_request\",\"arguments\":{\"url\":\"http://127.0.0.1:63172\",\"method\":\"GetTask\",\"params\":{\"id\":\"135ed960-4507-4817-a2b6-9446216dd4db\",\"historyLength\":0}}},\"jsonrpc\":\"2.0\",\"id\":48}",
+        "bytes": 216,
+        "sha256": "ca0bad11a041aaba8b910540674d55476317a7f5c7d91e9a9b95d385c4428aa5"
+      },
+      "response": null
+    },
+    {
+      "sequence": 4,
+      "role": "a2a_reference_service",
+      "utc": "2026-12-01T17:44:14.037Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"rpc-mx4zkwr6-v7l2relw\",\"method\":\"GetTask\",\"params\":{\"id\":\"135ed960-4507-4817-a2b6-9446216dd4db\",\"historyLength\":0}}",
+        "bytes": 138,
+        "sha256": "227fea965b6b6bdb0a5a0f334f6143b5d90388385dce3d810411e6b3fb9f6465"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"rpc-mx4zkwr6-v7l2relw\",\"result\":{\"id\":\"135ed960-4507-4817-a2b6-9446216dd4db\",\"contextId\":\"b32fbda9-b590-4b14-bff1-4509b4086a04\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"message\":{\"messageId\":\"081e34be-fcfa-428a-a899-73399b5f651e\",\"contextId\":\"b32fbda9-b590-4b14-bff1-4509b4086a04\",\"taskId\":\"135ed960-4507-4817-a2b6-9446216dd4db\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"completed\",\"mediaType\":\"text/plain\"}]},\"timestamp\":\"2026-12-01T17:44:14.031Z\"},\"artifacts\":[{\"artifactId\":\"4ee85e68-ace2-4bba-8a6d-042e7fceb177\",\"name\":\"heldout-reference-result\",\"parts\":[{\"text\":\"{\\\"answer\\\":{\\\"ordered_event_ids\\\":[\\\"e1\\\",\\\"e2\\\"],\\\"retry_count\\\":1},\\\"bank_version\\\":\\\"v3\\\",\\\"context_id\\\":\\\"bfbda7f0-4a47-43a0-bebb-5d3056b3f350\\\",\\\"received_constraints\\\":{\\\"identity_based_deduplication\\\":true},\\\"received_source\\\":{\\\"events\\\":[{\\\"after\\\":\\\"e1\\\",\\\"id\\\":\\\"e2\\\"},{\\\"after\\\":null,\\\"id\\\":\\\"e1\\\"},{\\\"after\\\":null,\\\"id\\\":\\\"e1\\\"}]},\\\"status\\\":\\\"completed\\\",\\\"task_id\\\":\\\"heldout-12\\\",\\\"tasks_sha256\\\":\\\"1f1f860386848e73256af362588b4bfca4d6d2a6b2769c286931554515f0ce6d\\\"}\",\"mediaType\":\"text/plain\"}]}]}}",
+        "bytes": 1103,
+        "sha256": "bd799b7ed85f2da1b4beed1649de47f19ffcc9978ebcd558c0af3f53d0028f7f"
+      },
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200
+    },
+    {
+      "sequence": 5,
+      "role": "mgcrea_server_message",
+      "utc": "2026-12-01T17:44:14.038Z",
+      "request": null,
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":48,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":\\\"rpc-mx4zkwr6-v7l2relw\\\",\\\"result\\\":{\\\"id\\\":\\\"135ed960-4507-4817-a2b6-9446216dd4db\\\",\\\"contextId\\\":\\\"b32fbda9-b590-4b14-bff1-4509b4086a04\\\",\\\"status\\\":{\\\"state\\\":\\\"TASK_STATE_COMPLETED\\\",\\\"message\\\":{\\\"messageId\\\":\\\"081e34be-fcfa-428a-a899-73399b5f651e\\\",\\\"contextId\\\":\\\"b32fbda9-b590-4b14-bff1-4509b4086a04\\\",\\\"taskId\\\":\\\"135ed960-4507-4817-a2b6-9446216dd4db\\\",\\\"role\\\":\\\"ROLE_AGENT\\\",\\\"parts\\\":[{\\\"text\\\":\\\"completed\\\",\\\"mediaType\\\":\\\"text/plain\\\"}]},\\\"timestamp\\\":\\\"2026-12-01T17:44:14.031Z\\\"},\\\"artifacts\\\":[{\\\"artifactId\\\":\\\"4ee85e68-ace2-4bba-8a6d-042e7fceb177\\\",\\\"name\\\":\\\"heldout-reference-result\\\",\\\"parts\\\":[{\\\"text\\\":\\\"{\\\\\\\"answer\\\\\\\":{\\\\\\\"ordered_event_ids\\\\\\\":[\\\\\\\"e1\\\\\\\",\\\\\\\"e2\\\\\\\"],\\\\\\\"retry_count\\\\\\\":1},\\\\\\\"bank_version\\\\\\\":\\\\\\\"v3\\\\\\\",\\\\\\\"context_id\\\\\\\":\\\\\\\"bfbda7f0-4a47-43a0-bebb-5d3056b3f350\\\\\\\",\\\\\\\"received_constraints\\\\\\\":{\\\\\\\"identity_based_deduplication\\\\\\\":true},\\\\\\\"received_source\\\\\\\":{\\\\\\\"events\\\\\\\":[{\\\\\\\"after\\\\\\\":\\\\\\\"e1\\\\\\\",\\\\\\\"id\\\\\\\":\\\\\\\"e2\\\\\\\"},{\\\\\\\"after\\\\\\\":null,\\\\\\\"id\\\\\\\":\\\\\\\"e1\\\\\\\"},{\\\\\\\"after\\\\\\\":null,\\\\\\\"id\\\\\\\":\\\\\\\"e1\\\\\\\"}]},\\\\\\\"status\\\\\\\":\\\\\\\"completed\\\\\\\",\\\\\\\"task_id\\\\\\\":\\\\\\\"heldout-12\\\\\\\",\\\\\\\"tasks_sha256\\\\\\\":\\\\\\\"1f1f860386848e73256af362588b4bfca4d6d2a6b2769c286931554515f0ce6d\\\\\\\"}\\\",\\\"mediaType\\\":\\\"text/plain\\\"}]}]}}\"}]}}",
+        "bytes": 1369,
+        "sha256": "de1e99e810eb1eb783c0c04c64b9f7e8900a008026b1eeec9124440032d395d7"
+      }
+    }
+  ],
+  "errors": [],
+  "transport_receipt": {
+    "id": "135ed960-4507-4817-a2b6-9446216dd4db",
+    "contextId": "b32fbda9-b590-4b14-bff1-4509b4086a04"
+  },
+  "final_public_task": {
+    "id": "135ed960-4507-4817-a2b6-9446216dd4db",
+    "contextId": "b32fbda9-b590-4b14-bff1-4509b4086a04",
+    "status": {
+      "state": "TASK_STATE_COMPLETED",
+      "message": {
+        "messageId": "081e34be-fcfa-428a-a899-73399b5f651e",
+        "contextId": "b32fbda9-b590-4b14-bff1-4509b4086a04",
+        "taskId": "135ed960-4507-4817-a2b6-9446216dd4db",
+        "role": "ROLE_AGENT",
+        "parts": [
+          {
+            "text": "completed",
+            "mediaType": "text/plain"
+          }
+        ]
+      },
+      "timestamp": "2026-12-01T17:44:14.031Z"
+    },
+    "artifacts": [
+      {
+        "artifactId": "4ee85e68-ace2-4bba-8a6d-042e7fceb177",
+        "name": "heldout-reference-result",
+        "parts": [
+          {
+            "text": "{\"answer\":{\"ordered_event_ids\":[\"e1\",\"e2\"],\"retry_count\":1},\"bank_version\":\"v3\",\"context_id\":\"bfbda7f0-4a47-43a0-bebb-5d3056b3f350\",\"received_constraints\":{\"identity_based_deduplication\":true},\"received_source\":{\"events\":[{\"after\":\"e1\",\"id\":\"e2\"},{\"after\":null,\"id\":\"e1\"},{\"after\":null,\"id\":\"e1\"}]},\"status\":\"completed\",\"task_id\":\"heldout-12\",\"tasks_sha256\":\"1f1f860386848e73256af362588b4bfca4d6d2a6b2769c286931554515f0ce6d\"}",
+            "mediaType": "text/plain"
+          }
+        ]
+      }
+    ]
+  },
+  "receiver_result": {
+    "answer": {
+      "ordered_event_ids": [
+        "e1",
+        "e2"
+      ],
+      "retry_count": 1
+    },
+    "bank_version": "v3",
+    "context_id": "bfbda7f0-4a47-43a0-bebb-5d3056b3f350",
+    "received_constraints": {
+      "identity_based_deduplication": true
+    },
+    "received_source": {
+      "events": [
+        {
+          "after": "e1",
+          "id": "e2"
+        },
+        {
+          "after": null,
+          "id": "e1"
+        },
+        {
+          "after": null,
+          "id": "e1"
+        }
+      ]
+    },
+    "status": "completed",
+    "task_id": "heldout-12",
+    "tasks_sha256": "1f1f860386848e73256af362588b4bfca4d6d2a6b2769c286931554515f0ce6d"
+  },
+  "checks": {
+    "completed": true,
+    "task_id": true,
+    "context_id": true,
+    "bank_version": true,
+    "tasks_sha256": true,
+    "source_preserved": true,
+    "constraints_preserved": true,
+    "expected_answer": true
+  },
+  "elapsed_ms": 257.16179999999804
+}

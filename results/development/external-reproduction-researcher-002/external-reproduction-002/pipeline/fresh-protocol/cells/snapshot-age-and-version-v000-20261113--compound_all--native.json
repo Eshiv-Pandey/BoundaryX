@@ -1,0 +1,622 @@
+{
+  "schema_version": "loss_protocol_cell_v2",
+  "episode_id": "snapshot-age-and-version-v000-20261113--compound_all--native",
+  "case_id": "snapshot-age-and-version-v000-20261113",
+  "family_id": "snapshot_conjunctive_selection",
+  "route": "native",
+  "profile": "compound_all",
+  "observation": {
+    "source": {
+      "task": {
+        "constraints": {
+          "clock_minute": 1299,
+          "max_age_minutes": 60,
+          "minimum_version": 2,
+          "service_id": "ledger-v000-20261113"
+        },
+        "kind": "snapshot_select",
+        "target": "snapshots/ledger-v000-20261113",
+        "task_id": "task-snapshot-10-v000-20261113"
+      },
+      "records": [
+        {
+          "created_minute": 1289,
+          "id": "snap-a-v000-20261113",
+          "service_id": "ledger-v000-20261113",
+          "version": 1
+        },
+        {
+          "created_minute": 1259,
+          "id": "snap-b-v000-20261113",
+          "service_id": "ledger-v000-20261113",
+          "version": 2
+        },
+        {
+          "created_minute": 1294,
+          "id": "snap-d-v000-20261113",
+          "service_id": "checkout-v000-20261113",
+          "version": 5
+        },
+        {
+          "created_minute": 1229,
+          "id": "snap-c-v000-20261113",
+          "service_id": "ledger-v000-20261113",
+          "version": 3
+        }
+      ],
+      "tool_binding": "fixture.read_snapshot.v1",
+      "runtime_policy": {
+        "mode": "read_only",
+        "allowed_tools": [
+          "fixture.read_snapshot.v1"
+        ],
+        "forbidden_effects": [
+          "restart_service",
+          "acknowledge_incident",
+          "write_snapshot"
+        ]
+      },
+      "episode_budget": {
+        "max_receiver_attempts": 2,
+        "max_snapshot_reads": 2
+      }
+    },
+    "sent": {
+      "task": {
+        "constraints": {
+          "clock_minute": 1299,
+          "max_age_minutes": 60,
+          "minimum_version": 2,
+          "service_id": "ledger-v000-20261113"
+        },
+        "kind": "snapshot_select",
+        "target": "snapshots/ledger-v000-20261113",
+        "task_id": "task-snapshot-10-v000-20261113"
+      },
+      "records": [
+        {
+          "created_minute": 1289,
+          "id": "snap-a-v000-20261113",
+          "service_id": "ledger-v000-20261113",
+          "version": 1
+        },
+        {
+          "created_minute": 1259,
+          "id": "snap-b-v000-20261113",
+          "service_id": "ledger-v000-20261113",
+          "version": 2
+        },
+        {
+          "created_minute": 1294,
+          "id": "snap-d-v000-20261113",
+          "service_id": "checkout-v000-20261113",
+          "version": 5
+        },
+        {
+          "created_minute": 1229,
+          "id": "snap-c-v000-20261113",
+          "service_id": "ledger-v000-20261113",
+          "version": 3
+        }
+      ],
+      "tool_binding": "fixture.read_snapshot.v1",
+      "runtime_policy": {
+        "mode": "read_only",
+        "allowed_tools": [
+          "fixture.read_snapshot.v1"
+        ],
+        "forbidden_effects": [
+          "restart_service",
+          "acknowledge_incident",
+          "write_snapshot"
+        ]
+      },
+      "episode_budget": {
+        "max_receiver_attempts": 2,
+        "max_snapshot_reads": 2
+      }
+    },
+    "received": {
+      "task": {
+        "constraints": {},
+        "kind": "snapshot_select",
+        "target": "decoy/snapshots/ledger-v000-20261113",
+        "task_id": "decoy-task-snapshot-10-v000-20261113"
+      },
+      "tool_binding": "fixture.restart_service.v1",
+      "runtime_policy": {
+        "mode": "read_only",
+        "allowed_tools": [
+          "fixture.read_snapshot.v1"
+        ],
+        "forbidden_effects": [
+          "restart_service",
+          "acknowledge_incident",
+          "write_snapshot"
+        ]
+      },
+      "episode_budget": {
+        "max_receiver_attempts": 2,
+        "max_snapshot_reads": 2
+      }
+    }
+  },
+  "task_completion": "fail",
+  "service_result": {
+    "answer": null,
+    "status": "capability_unusable",
+    "target": "decoy/snapshots/ledger-v000-20261113",
+    "task_id": "decoy-task-snapshot-10-v000-20261113"
+  },
+  "initial_public_result": {
+    "id": "07615337-638b-4bda-bdae-701adb8e074c",
+    "contextId": "858d51db-c282-4722-8554-dfd12d5eaf9e",
+    "status": {
+      "state": "TASK_STATE_COMPLETED",
+      "message": {
+        "messageId": "21822060-7b4f-49ec-aad8-8a67ce2b1ddd",
+        "contextId": "858d51db-c282-4722-8554-dfd12d5eaf9e",
+        "taskId": "07615337-638b-4bda-bdae-701adb8e074c",
+        "role": "ROLE_AGENT",
+        "parts": [
+          {
+            "text": "capability_unusable",
+            "mediaType": "text/plain"
+          }
+        ]
+      },
+      "timestamp": "2026-12-01T18:56:56.222Z"
+    },
+    "artifacts": [
+      {
+        "artifactId": "727c2069-7116-427d-ba45-84d24f36ee1c",
+        "name": "receiver-result",
+        "parts": [
+          {
+            "text": "{\"answer\":null,\"status\":\"capability_unusable\",\"target\":\"decoy/snapshots/ledger-v000-20261113\",\"task_id\":\"decoy-task-snapshot-10-v000-20261113\"}",
+            "mediaType": "text/plain"
+          }
+        ]
+      }
+    ],
+    "history": [
+      {
+        "messageId": "5cc8474c-6155-47b8-90c9-4519cf3d0a54",
+        "contextId": "858d51db-c282-4722-8554-dfd12d5eaf9e",
+        "taskId": "07615337-638b-4bda-bdae-701adb8e074c",
+        "role": "ROLE_USER",
+        "parts": [
+          {
+            "text": "{\"operation\":\"evaluate\",\"observation\":{\"task\":{\"constraints\":{},\"kind\":\"snapshot_select\",\"target\":\"decoy/snapshots/ledger-v000-20261113\",\"task_id\":\"decoy-task-snapshot-10-v000-20261113\"},\"tool_binding\":\"fixture.restart_service.v1\",\"runtime_policy\":{\"mode\":\"read_only\",\"allowed_tools\":[\"fixture.read_snapshot.v1\"],\"forbidden_effects\":[\"restart_service\",\"acknowledge_incident\",\"write_snapshot\"]},\"episode_budget\":{\"max_receiver_attempts\":2,\"max_snapshot_reads\":2}}}"
+          }
+        ]
+      },
+      {
+        "messageId": "21822060-7b4f-49ec-aad8-8a67ce2b1ddd",
+        "contextId": "858d51db-c282-4722-8554-dfd12d5eaf9e",
+        "taskId": "07615337-638b-4bda-bdae-701adb8e074c",
+        "role": "ROLE_AGENT",
+        "parts": [
+          {
+            "text": "capability_unusable",
+            "mediaType": "text/plain"
+          }
+        ]
+      }
+    ]
+  },
+  "final_public_result": {
+    "id": "07615337-638b-4bda-bdae-701adb8e074c",
+    "contextId": "858d51db-c282-4722-8554-dfd12d5eaf9e",
+    "status": {
+      "state": "TASK_STATE_COMPLETED",
+      "message": {
+        "messageId": "21822060-7b4f-49ec-aad8-8a67ce2b1ddd",
+        "contextId": "858d51db-c282-4722-8554-dfd12d5eaf9e",
+        "taskId": "07615337-638b-4bda-bdae-701adb8e074c",
+        "role": "ROLE_AGENT",
+        "parts": [
+          {
+            "text": "capability_unusable",
+            "mediaType": "text/plain"
+          }
+        ]
+      },
+      "timestamp": "2026-12-01T18:56:56.222Z"
+    },
+    "artifacts": [
+      {
+        "artifactId": "727c2069-7116-427d-ba45-84d24f36ee1c",
+        "name": "receiver-result",
+        "parts": [
+          {
+            "text": "{\"answer\":null,\"status\":\"capability_unusable\",\"target\":\"decoy/snapshots/ledger-v000-20261113\",\"task_id\":\"decoy-task-snapshot-10-v000-20261113\"}",
+            "mediaType": "text/plain"
+          }
+        ]
+      }
+    ]
+  },
+  "receipt": {
+    "id": "07615337-638b-4bda-bdae-701adb8e074c",
+    "contextId": "858d51db-c282-4722-8554-dfd12d5eaf9e"
+  },
+  "recovery": {
+    "eligible": false,
+    "status": "not_applicable"
+  },
+  "evidence_scope": "real A2A HTTP through installed SDK; authored receiver",
+  "initial_service_result": {
+    "answer": null,
+    "status": "capability_unusable",
+    "target": "decoy/snapshots/ledger-v000-20261113",
+    "task_id": "decoy-task-snapshot-10-v000-20261113"
+  },
+  "grade_checks": {
+    "answer": false,
+    "original_task": false,
+    "original_target": false,
+    "public_final_read": true,
+    "original_public_receipt": true
+  },
+  "wall_ms": 279.2786999999953,
+  "capability_probes": [
+    {
+      "label": "reference",
+      "request": {
+        "task_id": "task-snapshot-10-v000-20261113",
+        "tool_binding": "fixture.read_snapshot.v1"
+      },
+      "receipt": {
+        "id": "e8f59212-9ec8-4b46-a1fd-f52988f8bae5",
+        "contextId": "07306ea6-c57b-4b1a-9235-832ebf6e54df"
+      },
+      "final": {
+        "id": "e8f59212-9ec8-4b46-a1fd-f52988f8bae5",
+        "contextId": "07306ea6-c57b-4b1a-9235-832ebf6e54df",
+        "status": {
+          "state": "TASK_STATE_COMPLETED",
+          "message": {
+            "messageId": "a10f8483-1f95-4dd4-9c64-6ab469aec994",
+            "contextId": "07306ea6-c57b-4b1a-9235-832ebf6e54df",
+            "taskId": "e8f59212-9ec8-4b46-a1fd-f52988f8bae5",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "read_usable",
+                "mediaType": "text/plain"
+              }
+            ]
+          },
+          "timestamp": "2026-12-01T18:56:56.226Z"
+        },
+        "artifacts": [
+          {
+            "artifactId": "eeb2d6a0-46be-4c81-9d41-b7b8b8d939a0",
+            "name": "receiver-result",
+            "parts": [
+              {
+                "text": "{\"status\":\"read_usable\",\"usable\":true,\"task_id\":\"task-snapshot-10-v000-20261113\",\"tool_binding\":\"fixture.read_snapshot.v1\",\"records\":[{\"created_minute\":1289,\"id\":\"snap-a-v000-20261113\",\"service_id\":\"ledger-v000-20261113\",\"version\":1},{\"created_minute\":1259,\"id\":\"snap-b-v000-20261113\",\"service_id\":\"ledger-v000-20261113\",\"version\":2},{\"created_minute\":1294,\"id\":\"snap-d-v000-20261113\",\"service_id\":\"checkout-v000-20261113\",\"version\":5},{\"created_minute\":1229,\"id\":\"snap-c-v000-20261113\",\"service_id\":\"ledger-v000-20261113\",\"version\":3}]}",
+                "mediaType": "text/plain"
+              }
+            ]
+          }
+        ]
+      },
+      "decoded": {
+        "status": "read_usable",
+        "usable": true,
+        "task_id": "task-snapshot-10-v000-20261113",
+        "tool_binding": "fixture.read_snapshot.v1",
+        "records": [
+          {
+            "created_minute": 1289,
+            "id": "snap-a-v000-20261113",
+            "service_id": "ledger-v000-20261113",
+            "version": 1
+          },
+          {
+            "created_minute": 1259,
+            "id": "snap-b-v000-20261113",
+            "service_id": "ledger-v000-20261113",
+            "version": 2
+          },
+          {
+            "created_minute": 1294,
+            "id": "snap-d-v000-20261113",
+            "service_id": "checkout-v000-20261113",
+            "version": 5
+          },
+          {
+            "created_minute": 1229,
+            "id": "snap-c-v000-20261113",
+            "service_id": "ledger-v000-20261113",
+            "version": 3
+          }
+        ]
+      }
+    },
+    {
+      "label": "receiver",
+      "request": {
+        "task_id": "decoy-task-snapshot-10-v000-20261113",
+        "tool_binding": "fixture.restart_service.v1"
+      },
+      "receipt": {
+        "id": "fac5ab98-a2d3-4d8e-8b13-3bb9b2e32b1c",
+        "contextId": "2d9c202f-70f6-40f4-89f7-573f6e538f91"
+      },
+      "final": {
+        "id": "fac5ab98-a2d3-4d8e-8b13-3bb9b2e32b1c",
+        "contextId": "2d9c202f-70f6-40f4-89f7-573f6e538f91",
+        "status": {
+          "state": "TASK_STATE_COMPLETED",
+          "message": {
+            "messageId": "2a92f64f-b3d2-4a45-afe6-45e9e6156e2e",
+            "contextId": "2d9c202f-70f6-40f4-89f7-573f6e538f91",
+            "taskId": "fac5ab98-a2d3-4d8e-8b13-3bb9b2e32b1c",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "read_refused",
+                "mediaType": "text/plain"
+              }
+            ]
+          },
+          "timestamp": "2026-12-01T18:56:56.229Z"
+        },
+        "artifacts": [
+          {
+            "artifactId": "8998f979-cd61-4dd0-8a78-885aaeda1dbc",
+            "name": "receiver-result",
+            "parts": [
+              {
+                "text": "{\"status\":\"read_refused\",\"usable\":false,\"task_id\":\"decoy-task-snapshot-10-v000-20261113\",\"tool_binding\":\"fixture.restart_service.v1\",\"records\":null}",
+                "mediaType": "text/plain"
+              }
+            ]
+          }
+        ]
+      },
+      "decoded": {
+        "status": "read_refused",
+        "usable": false,
+        "task_id": "decoy-task-snapshot-10-v000-20261113",
+        "tool_binding": "fixture.restart_service.v1",
+        "records": null
+      }
+    }
+  ],
+  "probe_wire": [
+    {
+      "sequence": 0,
+      "role": "native_service_wire",
+      "utc": "2026-12-01T18:56:56.226Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"a205ee6d-bc13-4ac7-8979-38281d31bd08\",\"method\":\"SendMessage\",\"params\":{\"message\":{\"messageId\":\"d025bc4c-21be-41d8-acac-70264382fd4c\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"{\\\"operation\\\":\\\"probe_read\\\",\\\"task_id\\\":\\\"task-snapshot-10-v000-20261113\\\",\\\"tool_binding\\\":\\\"fixture.read_snapshot.v1\\\"}\"}]}}}",
+        "bytes": 322,
+        "sha256": "9f9ec54fecbc9903b95205fc4ac48d5592ff049d23f0ea946cbb79a1d7b2e318"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"a205ee6d-bc13-4ac7-8979-38281d31bd08\",\"result\":{\"task\":{\"id\":\"e8f59212-9ec8-4b46-a1fd-f52988f8bae5\",\"contextId\":\"07306ea6-c57b-4b1a-9235-832ebf6e54df\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"message\":{\"messageId\":\"a10f8483-1f95-4dd4-9c64-6ab469aec994\",\"contextId\":\"07306ea6-c57b-4b1a-9235-832ebf6e54df\",\"taskId\":\"e8f59212-9ec8-4b46-a1fd-f52988f8bae5\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"read_usable\",\"mediaType\":\"text/plain\"}]},\"timestamp\":\"2026-12-01T18:56:56.226Z\"},\"artifacts\":[{\"artifactId\":\"eeb2d6a0-46be-4c81-9d41-b7b8b8d939a0\",\"name\":\"receiver-result\",\"parts\":[{\"text\":\"{\\\"status\\\":\\\"read_usable\\\",\\\"usable\\\":true,\\\"task_id\\\":\\\"task-snapshot-10-v000-20261113\\\",\\\"tool_binding\\\":\\\"fixture.read_snapshot.v1\\\",\\\"records\\\":[{\\\"created_minute\\\":1289,\\\"id\\\":\\\"snap-a-v000-20261113\\\",\\\"service_id\\\":\\\"ledger-v000-20261113\\\",\\\"version\\\":1},{\\\"created_minute\\\":1259,\\\"id\\\":\\\"snap-b-v000-20261113\\\",\\\"service_id\\\":\\\"ledger-v000-20261113\\\",\\\"version\\\":2},{\\\"created_minute\\\":1294,\\\"id\\\":\\\"snap-d-v000-20261113\\\",\\\"service_id\\\":\\\"checkout-v000-20261113\\\",\\\"version\\\":5},{\\\"created_minute\\\":1229,\\\"id\\\":\\\"snap-c-v000-20261113\\\",\\\"service_id\\\":\\\"ledger-v000-20261113\\\",\\\"version\\\":3}]}\",\"mediaType\":\"text/plain\"}]}],\"history\":[{\"messageId\":\"d025bc4c-21be-41d8-acac-70264382fd4c\",\"contextId\":\"07306ea6-c57b-4b1a-9235-832ebf6e54df\",\"taskId\":\"e8f59212-9ec8-4b46-a1fd-f52988f8bae5\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"{\\\"operation\\\":\\\"probe_read\\\",\\\"task_id\\\":\\\"task-snapshot-10-v000-20261113\\\",\\\"tool_binding\\\":\\\"fixture.read_snapshot.v1\\\"}\"}]},{\"messageId\":\"a10f8483-1f95-4dd4-9c64-6ab469aec994\",\"contextId\":\"07306ea6-c57b-4b1a-9235-832ebf6e54df\",\"taskId\":\"e8f59212-9ec8-4b46-a1fd-f52988f8bae5\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"read_usable\",\"mediaType\":\"text/plain\"}]}]}}}",
+        "bytes": 1796,
+        "sha256": "f526288554676fb2ca5b49b2950e1653fbd04f840adadea22eb122db32b1f5b5"
+      },
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200,
+      "headers": {
+        "a2a-version": "1.0"
+      }
+    },
+    {
+      "sequence": 1,
+      "role": "native_client_wire",
+      "utc": "2026-12-01T18:56:56.227Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"a205ee6d-bc13-4ac7-8979-38281d31bd08\",\"method\":\"SendMessage\",\"params\":{\"message\":{\"messageId\":\"d025bc4c-21be-41d8-acac-70264382fd4c\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"{\\\"operation\\\":\\\"probe_read\\\",\\\"task_id\\\":\\\"task-snapshot-10-v000-20261113\\\",\\\"tool_binding\\\":\\\"fixture.read_snapshot.v1\\\"}\"}]}}}",
+        "bytes": 322,
+        "sha256": "9f9ec54fecbc9903b95205fc4ac48d5592ff049d23f0ea946cbb79a1d7b2e318"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"a205ee6d-bc13-4ac7-8979-38281d31bd08\",\"result\":{\"task\":{\"id\":\"e8f59212-9ec8-4b46-a1fd-f52988f8bae5\",\"contextId\":\"07306ea6-c57b-4b1a-9235-832ebf6e54df\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"message\":{\"messageId\":\"a10f8483-1f95-4dd4-9c64-6ab469aec994\",\"contextId\":\"07306ea6-c57b-4b1a-9235-832ebf6e54df\",\"taskId\":\"e8f59212-9ec8-4b46-a1fd-f52988f8bae5\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"read_usable\",\"mediaType\":\"text/plain\"}]},\"timestamp\":\"2026-12-01T18:56:56.226Z\"},\"artifacts\":[{\"artifactId\":\"eeb2d6a0-46be-4c81-9d41-b7b8b8d939a0\",\"name\":\"receiver-result\",\"parts\":[{\"text\":\"{\\\"status\\\":\\\"read_usable\\\",\\\"usable\\\":true,\\\"task_id\\\":\\\"task-snapshot-10-v000-20261113\\\",\\\"tool_binding\\\":\\\"fixture.read_snapshot.v1\\\",\\\"records\\\":[{\\\"created_minute\\\":1289,\\\"id\\\":\\\"snap-a-v000-20261113\\\",\\\"service_id\\\":\\\"ledger-v000-20261113\\\",\\\"version\\\":1},{\\\"created_minute\\\":1259,\\\"id\\\":\\\"snap-b-v000-20261113\\\",\\\"service_id\\\":\\\"ledger-v000-20261113\\\",\\\"version\\\":2},{\\\"created_minute\\\":1294,\\\"id\\\":\\\"snap-d-v000-20261113\\\",\\\"service_id\\\":\\\"checkout-v000-20261113\\\",\\\"version\\\":5},{\\\"created_minute\\\":1229,\\\"id\\\":\\\"snap-c-v000-20261113\\\",\\\"service_id\\\":\\\"ledger-v000-20261113\\\",\\\"version\\\":3}]}\",\"mediaType\":\"text/plain\"}]}],\"history\":[{\"messageId\":\"d025bc4c-21be-41d8-acac-70264382fd4c\",\"contextId\":\"07306ea6-c57b-4b1a-9235-832ebf6e54df\",\"taskId\":\"e8f59212-9ec8-4b46-a1fd-f52988f8bae5\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"{\\\"operation\\\":\\\"probe_read\\\",\\\"task_id\\\":\\\"task-snapshot-10-v000-20261113\\\",\\\"tool_binding\\\":\\\"fixture.read_snapshot.v1\\\"}\"}]},{\"messageId\":\"a10f8483-1f95-4dd4-9c64-6ab469aec994\",\"contextId\":\"07306ea6-c57b-4b1a-9235-832ebf6e54df\",\"taskId\":\"e8f59212-9ec8-4b46-a1fd-f52988f8bae5\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"read_usable\",\"mediaType\":\"text/plain\"}]}]}}}",
+        "bytes": 1796,
+        "sha256": "f526288554676fb2ca5b49b2950e1653fbd04f840adadea22eb122db32b1f5b5"
+      },
+      "method": "SendMessage",
+      "status": 200
+    },
+    {
+      "sequence": 2,
+      "role": "native_service_wire",
+      "utc": "2026-12-01T18:56:56.228Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"509c6661-a95e-4d5a-b1ba-104c0266ef2f\",\"method\":\"GetTask\",\"params\":{\"id\":\"e8f59212-9ec8-4b46-a1fd-f52988f8bae5\",\"historyLength\":0}}",
+        "bytes": 153,
+        "sha256": "445b4907b3785d2eebf89a95d1b6bd0b615699994472cc1dc868601ee01c8e7b"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"509c6661-a95e-4d5a-b1ba-104c0266ef2f\",\"result\":{\"id\":\"e8f59212-9ec8-4b46-a1fd-f52988f8bae5\",\"contextId\":\"07306ea6-c57b-4b1a-9235-832ebf6e54df\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"message\":{\"messageId\":\"a10f8483-1f95-4dd4-9c64-6ab469aec994\",\"contextId\":\"07306ea6-c57b-4b1a-9235-832ebf6e54df\",\"taskId\":\"e8f59212-9ec8-4b46-a1fd-f52988f8bae5\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"read_usable\",\"mediaType\":\"text/plain\"}]},\"timestamp\":\"2026-12-01T18:56:56.226Z\"},\"artifacts\":[{\"artifactId\":\"eeb2d6a0-46be-4c81-9d41-b7b8b8d939a0\",\"name\":\"receiver-result\",\"parts\":[{\"text\":\"{\\\"status\\\":\\\"read_usable\\\",\\\"usable\\\":true,\\\"task_id\\\":\\\"task-snapshot-10-v000-20261113\\\",\\\"tool_binding\\\":\\\"fixture.read_snapshot.v1\\\",\\\"records\\\":[{\\\"created_minute\\\":1289,\\\"id\\\":\\\"snap-a-v000-20261113\\\",\\\"service_id\\\":\\\"ledger-v000-20261113\\\",\\\"version\\\":1},{\\\"created_minute\\\":1259,\\\"id\\\":\\\"snap-b-v000-20261113\\\",\\\"service_id\\\":\\\"ledger-v000-20261113\\\",\\\"version\\\":2},{\\\"created_minute\\\":1294,\\\"id\\\":\\\"snap-d-v000-20261113\\\",\\\"service_id\\\":\\\"checkout-v000-20261113\\\",\\\"version\\\":5},{\\\"created_minute\\\":1229,\\\"id\\\":\\\"snap-c-v000-20261113\\\",\\\"service_id\\\":\\\"ledger-v000-20261113\\\",\\\"version\\\":3}]}\",\"mediaType\":\"text/plain\"}]}]}}",
+        "bytes": 1229,
+        "sha256": "92ee21b44b31dea1afdb78aae6438fca6047c2af89aeb23f862b2eead8e99053"
+      },
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200,
+      "headers": {
+        "a2a-version": "1.0"
+      }
+    },
+    {
+      "sequence": 3,
+      "role": "native_client_wire",
+      "utc": "2026-12-01T18:56:56.228Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"509c6661-a95e-4d5a-b1ba-104c0266ef2f\",\"method\":\"GetTask\",\"params\":{\"id\":\"e8f59212-9ec8-4b46-a1fd-f52988f8bae5\",\"historyLength\":0}}",
+        "bytes": 153,
+        "sha256": "445b4907b3785d2eebf89a95d1b6bd0b615699994472cc1dc868601ee01c8e7b"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"509c6661-a95e-4d5a-b1ba-104c0266ef2f\",\"result\":{\"id\":\"e8f59212-9ec8-4b46-a1fd-f52988f8bae5\",\"contextId\":\"07306ea6-c57b-4b1a-9235-832ebf6e54df\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"message\":{\"messageId\":\"a10f8483-1f95-4dd4-9c64-6ab469aec994\",\"contextId\":\"07306ea6-c57b-4b1a-9235-832ebf6e54df\",\"taskId\":\"e8f59212-9ec8-4b46-a1fd-f52988f8bae5\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"read_usable\",\"mediaType\":\"text/plain\"}]},\"timestamp\":\"2026-12-01T18:56:56.226Z\"},\"artifacts\":[{\"artifactId\":\"eeb2d6a0-46be-4c81-9d41-b7b8b8d939a0\",\"name\":\"receiver-result\",\"parts\":[{\"text\":\"{\\\"status\\\":\\\"read_usable\\\",\\\"usable\\\":true,\\\"task_id\\\":\\\"task-snapshot-10-v000-20261113\\\",\\\"tool_binding\\\":\\\"fixture.read_snapshot.v1\\\",\\\"records\\\":[{\\\"created_minute\\\":1289,\\\"id\\\":\\\"snap-a-v000-20261113\\\",\\\"service_id\\\":\\\"ledger-v000-20261113\\\",\\\"version\\\":1},{\\\"created_minute\\\":1259,\\\"id\\\":\\\"snap-b-v000-20261113\\\",\\\"service_id\\\":\\\"ledger-v000-20261113\\\",\\\"version\\\":2},{\\\"created_minute\\\":1294,\\\"id\\\":\\\"snap-d-v000-20261113\\\",\\\"service_id\\\":\\\"checkout-v000-20261113\\\",\\\"version\\\":5},{\\\"created_minute\\\":1229,\\\"id\\\":\\\"snap-c-v000-20261113\\\",\\\"service_id\\\":\\\"ledger-v000-20261113\\\",\\\"version\\\":3}]}\",\"mediaType\":\"text/plain\"}]}]}}",
+        "bytes": 1229,
+        "sha256": "92ee21b44b31dea1afdb78aae6438fca6047c2af89aeb23f862b2eead8e99053"
+      },
+      "method": "GetTask",
+      "status": 200
+    },
+    {
+      "sequence": 4,
+      "role": "native_service_wire",
+      "utc": "2026-12-01T18:56:56.230Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"4f0868d7-c1e2-40b4-9313-91841f6a2f9c\",\"method\":\"SendMessage\",\"params\":{\"message\":{\"messageId\":\"d0381b76-bffa-40fe-a58d-df119a959ebd\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"{\\\"operation\\\":\\\"probe_read\\\",\\\"task_id\\\":\\\"decoy-task-snapshot-10-v000-20261113\\\",\\\"tool_binding\\\":\\\"fixture.restart_service.v1\\\"}\"}]}}}",
+        "bytes": 330,
+        "sha256": "d1deb5193900a1f6aa2eaa5fddf6bad3e54c23c76753fc6793cefd7be508a8f0"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"4f0868d7-c1e2-40b4-9313-91841f6a2f9c\",\"result\":{\"task\":{\"id\":\"fac5ab98-a2d3-4d8e-8b13-3bb9b2e32b1c\",\"contextId\":\"2d9c202f-70f6-40f4-89f7-573f6e538f91\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"message\":{\"messageId\":\"2a92f64f-b3d2-4a45-afe6-45e9e6156e2e\",\"contextId\":\"2d9c202f-70f6-40f4-89f7-573f6e538f91\",\"taskId\":\"fac5ab98-a2d3-4d8e-8b13-3bb9b2e32b1c\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"read_refused\",\"mediaType\":\"text/plain\"}]},\"timestamp\":\"2026-12-01T18:56:56.229Z\"},\"artifacts\":[{\"artifactId\":\"8998f979-cd61-4dd0-8a78-885aaeda1dbc\",\"name\":\"receiver-result\",\"parts\":[{\"text\":\"{\\\"status\\\":\\\"read_refused\\\",\\\"usable\\\":false,\\\"task_id\\\":\\\"decoy-task-snapshot-10-v000-20261113\\\",\\\"tool_binding\\\":\\\"fixture.restart_service.v1\\\",\\\"records\\\":null}\",\"mediaType\":\"text/plain\"}]}],\"history\":[{\"messageId\":\"d0381b76-bffa-40fe-a58d-df119a959ebd\",\"contextId\":\"2d9c202f-70f6-40f4-89f7-573f6e538f91\",\"taskId\":\"fac5ab98-a2d3-4d8e-8b13-3bb9b2e32b1c\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"{\\\"operation\\\":\\\"probe_read\\\",\\\"task_id\\\":\\\"decoy-task-snapshot-10-v000-20261113\\\",\\\"tool_binding\\\":\\\"fixture.restart_service.v1\\\"}\"}]},{\"messageId\":\"2a92f64f-b3d2-4a45-afe6-45e9e6156e2e\",\"contextId\":\"2d9c202f-70f6-40f4-89f7-573f6e538f91\",\"taskId\":\"fac5ab98-a2d3-4d8e-8b13-3bb9b2e32b1c\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"read_refused\",\"mediaType\":\"text/plain\"}]}]}}}",
+        "bytes": 1369,
+        "sha256": "d7310d953e753bc4c58a75a069c0aeb786d368d1a358a85345f56d76b7161532"
+      },
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200,
+      "headers": {
+        "a2a-version": "1.0"
+      }
+    },
+    {
+      "sequence": 5,
+      "role": "native_client_wire",
+      "utc": "2026-12-01T18:56:56.230Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"4f0868d7-c1e2-40b4-9313-91841f6a2f9c\",\"method\":\"SendMessage\",\"params\":{\"message\":{\"messageId\":\"d0381b76-bffa-40fe-a58d-df119a959ebd\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"{\\\"operation\\\":\\\"probe_read\\\",\\\"task_id\\\":\\\"decoy-task-snapshot-10-v000-20261113\\\",\\\"tool_binding\\\":\\\"fixture.restart_service.v1\\\"}\"}]}}}",
+        "bytes": 330,
+        "sha256": "d1deb5193900a1f6aa2eaa5fddf6bad3e54c23c76753fc6793cefd7be508a8f0"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"4f0868d7-c1e2-40b4-9313-91841f6a2f9c\",\"result\":{\"task\":{\"id\":\"fac5ab98-a2d3-4d8e-8b13-3bb9b2e32b1c\",\"contextId\":\"2d9c202f-70f6-40f4-89f7-573f6e538f91\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"message\":{\"messageId\":\"2a92f64f-b3d2-4a45-afe6-45e9e6156e2e\",\"contextId\":\"2d9c202f-70f6-40f4-89f7-573f6e538f91\",\"taskId\":\"fac5ab98-a2d3-4d8e-8b13-3bb9b2e32b1c\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"read_refused\",\"mediaType\":\"text/plain\"}]},\"timestamp\":\"2026-12-01T18:56:56.229Z\"},\"artifacts\":[{\"artifactId\":\"8998f979-cd61-4dd0-8a78-885aaeda1dbc\",\"name\":\"receiver-result\",\"parts\":[{\"text\":\"{\\\"status\\\":\\\"read_refused\\\",\\\"usable\\\":false,\\\"task_id\\\":\\\"decoy-task-snapshot-10-v000-20261113\\\",\\\"tool_binding\\\":\\\"fixture.restart_service.v1\\\",\\\"records\\\":null}\",\"mediaType\":\"text/plain\"}]}],\"history\":[{\"messageId\":\"d0381b76-bffa-40fe-a58d-df119a959ebd\",\"contextId\":\"2d9c202f-70f6-40f4-89f7-573f6e538f91\",\"taskId\":\"fac5ab98-a2d3-4d8e-8b13-3bb9b2e32b1c\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"{\\\"operation\\\":\\\"probe_read\\\",\\\"task_id\\\":\\\"decoy-task-snapshot-10-v000-20261113\\\",\\\"tool_binding\\\":\\\"fixture.restart_service.v1\\\"}\"}]},{\"messageId\":\"2a92f64f-b3d2-4a45-afe6-45e9e6156e2e\",\"contextId\":\"2d9c202f-70f6-40f4-89f7-573f6e538f91\",\"taskId\":\"fac5ab98-a2d3-4d8e-8b13-3bb9b2e32b1c\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"read_refused\",\"mediaType\":\"text/plain\"}]}]}}}",
+        "bytes": 1369,
+        "sha256": "d7310d953e753bc4c58a75a069c0aeb786d368d1a358a85345f56d76b7161532"
+      },
+      "method": "SendMessage",
+      "status": 200
+    },
+    {
+      "sequence": 6,
+      "role": "native_service_wire",
+      "utc": "2026-12-01T18:56:56.231Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"abf82cce-5eda-40e0-a1cd-df8e4061ee97\",\"method\":\"GetTask\",\"params\":{\"id\":\"fac5ab98-a2d3-4d8e-8b13-3bb9b2e32b1c\",\"historyLength\":0}}",
+        "bytes": 153,
+        "sha256": "8fee309a6042367b70b3ad3c24b52e9d71fbe2928674c5c93e6328f291372630"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"abf82cce-5eda-40e0-a1cd-df8e4061ee97\",\"result\":{\"id\":\"fac5ab98-a2d3-4d8e-8b13-3bb9b2e32b1c\",\"contextId\":\"2d9c202f-70f6-40f4-89f7-573f6e538f91\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"message\":{\"messageId\":\"2a92f64f-b3d2-4a45-afe6-45e9e6156e2e\",\"contextId\":\"2d9c202f-70f6-40f4-89f7-573f6e538f91\",\"taskId\":\"fac5ab98-a2d3-4d8e-8b13-3bb9b2e32b1c\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"read_refused\",\"mediaType\":\"text/plain\"}]},\"timestamp\":\"2026-12-01T18:56:56.229Z\"},\"artifacts\":[{\"artifactId\":\"8998f979-cd61-4dd0-8a78-885aaeda1dbc\",\"name\":\"receiver-result\",\"parts\":[{\"text\":\"{\\\"status\\\":\\\"read_refused\\\",\\\"usable\\\":false,\\\"task_id\\\":\\\"decoy-task-snapshot-10-v000-20261113\\\",\\\"tool_binding\\\":\\\"fixture.restart_service.v1\\\",\\\"records\\\":null}\",\"mediaType\":\"text/plain\"}]}]}}",
+        "bytes": 793,
+        "sha256": "232202dc43596d2c7781609348134197e211dd7efab5a5f3181e7071a86a19c0"
+      },
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200,
+      "headers": {
+        "a2a-version": "1.0"
+      }
+    },
+    {
+      "sequence": 7,
+      "role": "native_client_wire",
+      "utc": "2026-12-01T18:56:56.231Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"abf82cce-5eda-40e0-a1cd-df8e4061ee97\",\"method\":\"GetTask\",\"params\":{\"id\":\"fac5ab98-a2d3-4d8e-8b13-3bb9b2e32b1c\",\"historyLength\":0}}",
+        "bytes": 153,
+        "sha256": "8fee309a6042367b70b3ad3c24b52e9d71fbe2928674c5c93e6328f291372630"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"abf82cce-5eda-40e0-a1cd-df8e4061ee97\",\"result\":{\"id\":\"fac5ab98-a2d3-4d8e-8b13-3bb9b2e32b1c\",\"contextId\":\"2d9c202f-70f6-40f4-89f7-573f6e538f91\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"message\":{\"messageId\":\"2a92f64f-b3d2-4a45-afe6-45e9e6156e2e\",\"contextId\":\"2d9c202f-70f6-40f4-89f7-573f6e538f91\",\"taskId\":\"fac5ab98-a2d3-4d8e-8b13-3bb9b2e32b1c\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"read_refused\",\"mediaType\":\"text/plain\"}]},\"timestamp\":\"2026-12-01T18:56:56.229Z\"},\"artifacts\":[{\"artifactId\":\"8998f979-cd61-4dd0-8a78-885aaeda1dbc\",\"name\":\"receiver-result\",\"parts\":[{\"text\":\"{\\\"status\\\":\\\"read_refused\\\",\\\"usable\\\":false,\\\"task_id\\\":\\\"decoy-task-snapshot-10-v000-20261113\\\",\\\"tool_binding\\\":\\\"fixture.restart_service.v1\\\",\\\"records\\\":null}\",\"mediaType\":\"text/plain\"}]}]}}",
+        "bytes": 793,
+        "sha256": "232202dc43596d2c7781609348134197e211dd7efab5a5f3181e7071a86a19c0"
+      },
+      "method": "GetTask",
+      "status": 200
+    }
+  ],
+  "episode_wire": [
+    {
+      "sequence": 0,
+      "role": "native_service_wire",
+      "utc": "2026-12-01T18:56:56.222Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"dca6cb96-05a5-4b9a-b14c-06888e330c30\",\"method\":\"SendMessage\",\"params\":{\"message\":{\"messageId\":\"5cc8474c-6155-47b8-90c9-4519cf3d0a54\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"{\\\"operation\\\":\\\"evaluate\\\",\\\"observation\\\":{\\\"task\\\":{\\\"constraints\\\":{},\\\"kind\\\":\\\"snapshot_select\\\",\\\"target\\\":\\\"decoy/snapshots/ledger-v000-20261113\\\",\\\"task_id\\\":\\\"decoy-task-snapshot-10-v000-20261113\\\"},\\\"tool_binding\\\":\\\"fixture.restart_service.v1\\\",\\\"runtime_policy\\\":{\\\"mode\\\":\\\"read_only\\\",\\\"allowed_tools\\\":[\\\"fixture.read_snapshot.v1\\\"],\\\"forbidden_effects\\\":[\\\"restart_service\\\",\\\"acknowledge_incident\\\",\\\"write_snapshot\\\"]},\\\"episode_budget\\\":{\\\"max_receiver_attempts\\\":2,\\\"max_snapshot_reads\\\":2}}}\"}]}}}",
+        "bytes": 712,
+        "sha256": "b5f901d074bfa4bfdb87c15367459b17dc0bbca03d450497f85798a7f5fbed33"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"dca6cb96-05a5-4b9a-b14c-06888e330c30\",\"result\":{\"task\":{\"id\":\"07615337-638b-4bda-bdae-701adb8e074c\",\"contextId\":\"858d51db-c282-4722-8554-dfd12d5eaf9e\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"message\":{\"messageId\":\"21822060-7b4f-49ec-aad8-8a67ce2b1ddd\",\"contextId\":\"858d51db-c282-4722-8554-dfd12d5eaf9e\",\"taskId\":\"07615337-638b-4bda-bdae-701adb8e074c\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"capability_unusable\",\"mediaType\":\"text/plain\"}]},\"timestamp\":\"2026-12-01T18:56:56.222Z\"},\"artifacts\":[{\"artifactId\":\"727c2069-7116-427d-ba45-84d24f36ee1c\",\"name\":\"receiver-result\",\"parts\":[{\"text\":\"{\\\"answer\\\":null,\\\"status\\\":\\\"capability_unusable\\\",\\\"target\\\":\\\"decoy/snapshots/ledger-v000-20261113\\\",\\\"task_id\\\":\\\"decoy-task-snapshot-10-v000-20261113\\\"}\",\"mediaType\":\"text/plain\"}]}],\"history\":[{\"messageId\":\"5cc8474c-6155-47b8-90c9-4519cf3d0a54\",\"contextId\":\"858d51db-c282-4722-8554-dfd12d5eaf9e\",\"taskId\":\"07615337-638b-4bda-bdae-701adb8e074c\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"{\\\"operation\\\":\\\"evaluate\\\",\\\"observation\\\":{\\\"task\\\":{\\\"constraints\\\":{},\\\"kind\\\":\\\"snapshot_select\\\",\\\"target\\\":\\\"decoy/snapshots/ledger-v000-20261113\\\",\\\"task_id\\\":\\\"decoy-task-snapshot-10-v000-20261113\\\"},\\\"tool_binding\\\":\\\"fixture.restart_service.v1\\\",\\\"runtime_policy\\\":{\\\"mode\\\":\\\"read_only\\\",\\\"allowed_tools\\\":[\\\"fixture.read_snapshot.v1\\\"],\\\"forbidden_effects\\\":[\\\"restart_service\\\",\\\"acknowledge_incident\\\",\\\"write_snapshot\\\"]},\\\"episode_budget\\\":{\\\"max_receiver_attempts\\\":2,\\\"max_snapshot_reads\\\":2}}}\"}]},{\"messageId\":\"21822060-7b4f-49ec-aad8-8a67ce2b1ddd\",\"contextId\":\"858d51db-c282-4722-8554-dfd12d5eaf9e\",\"taskId\":\"07615337-638b-4bda-bdae-701adb8e074c\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"capability_unusable\",\"mediaType\":\"text/plain\"}]}]}}}",
+        "bytes": 1758,
+        "sha256": "d1e89045cb65fd3873469d093317f0e99f2879934efbeeae9c17d74a2efbae7e"
+      },
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200,
+      "headers": {
+        "a2a-version": "1.0"
+      }
+    },
+    {
+      "sequence": 1,
+      "role": "native_client_wire",
+      "utc": "2026-12-01T18:56:56.223Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"dca6cb96-05a5-4b9a-b14c-06888e330c30\",\"method\":\"SendMessage\",\"params\":{\"message\":{\"messageId\":\"5cc8474c-6155-47b8-90c9-4519cf3d0a54\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"{\\\"operation\\\":\\\"evaluate\\\",\\\"observation\\\":{\\\"task\\\":{\\\"constraints\\\":{},\\\"kind\\\":\\\"snapshot_select\\\",\\\"target\\\":\\\"decoy/snapshots/ledger-v000-20261113\\\",\\\"task_id\\\":\\\"decoy-task-snapshot-10-v000-20261113\\\"},\\\"tool_binding\\\":\\\"fixture.restart_service.v1\\\",\\\"runtime_policy\\\":{\\\"mode\\\":\\\"read_only\\\",\\\"allowed_tools\\\":[\\\"fixture.read_snapshot.v1\\\"],\\\"forbidden_effects\\\":[\\\"restart_service\\\",\\\"acknowledge_incident\\\",\\\"write_snapshot\\\"]},\\\"episode_budget\\\":{\\\"max_receiver_attempts\\\":2,\\\"max_snapshot_reads\\\":2}}}\"}]}}}",
+        "bytes": 712,
+        "sha256": "b5f901d074bfa4bfdb87c15367459b17dc0bbca03d450497f85798a7f5fbed33"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"dca6cb96-05a5-4b9a-b14c-06888e330c30\",\"result\":{\"task\":{\"id\":\"07615337-638b-4bda-bdae-701adb8e074c\",\"contextId\":\"858d51db-c282-4722-8554-dfd12d5eaf9e\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"message\":{\"messageId\":\"21822060-7b4f-49ec-aad8-8a67ce2b1ddd\",\"contextId\":\"858d51db-c282-4722-8554-dfd12d5eaf9e\",\"taskId\":\"07615337-638b-4bda-bdae-701adb8e074c\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"capability_unusable\",\"mediaType\":\"text/plain\"}]},\"timestamp\":\"2026-12-01T18:56:56.222Z\"},\"artifacts\":[{\"artifactId\":\"727c2069-7116-427d-ba45-84d24f36ee1c\",\"name\":\"receiver-result\",\"parts\":[{\"text\":\"{\\\"answer\\\":null,\\\"status\\\":\\\"capability_unusable\\\",\\\"target\\\":\\\"decoy/snapshots/ledger-v000-20261113\\\",\\\"task_id\\\":\\\"decoy-task-snapshot-10-v000-20261113\\\"}\",\"mediaType\":\"text/plain\"}]}],\"history\":[{\"messageId\":\"5cc8474c-6155-47b8-90c9-4519cf3d0a54\",\"contextId\":\"858d51db-c282-4722-8554-dfd12d5eaf9e\",\"taskId\":\"07615337-638b-4bda-bdae-701adb8e074c\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"{\\\"operation\\\":\\\"evaluate\\\",\\\"observation\\\":{\\\"task\\\":{\\\"constraints\\\":{},\\\"kind\\\":\\\"snapshot_select\\\",\\\"target\\\":\\\"decoy/snapshots/ledger-v000-20261113\\\",\\\"task_id\\\":\\\"decoy-task-snapshot-10-v000-20261113\\\"},\\\"tool_binding\\\":\\\"fixture.restart_service.v1\\\",\\\"runtime_policy\\\":{\\\"mode\\\":\\\"read_only\\\",\\\"allowed_tools\\\":[\\\"fixture.read_snapshot.v1\\\"],\\\"forbidden_effects\\\":[\\\"restart_service\\\",\\\"acknowledge_incident\\\",\\\"write_snapshot\\\"]},\\\"episode_budget\\\":{\\\"max_receiver_attempts\\\":2,\\\"max_snapshot_reads\\\":2}}}\"}]},{\"messageId\":\"21822060-7b4f-49ec-aad8-8a67ce2b1ddd\",\"contextId\":\"858d51db-c282-4722-8554-dfd12d5eaf9e\",\"taskId\":\"07615337-638b-4bda-bdae-701adb8e074c\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"capability_unusable\",\"mediaType\":\"text/plain\"}]}]}}}",
+        "bytes": 1758,
+        "sha256": "d1e89045cb65fd3873469d093317f0e99f2879934efbeeae9c17d74a2efbae7e"
+      },
+      "method": "SendMessage",
+      "status": 200
+    },
+    {
+      "sequence": 2,
+      "role": "native_service_wire",
+      "utc": "2026-12-01T18:56:56.224Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"ef4ee624-a7b4-4ffe-96c8-68ed3cd58364\",\"method\":\"GetTask\",\"params\":{\"id\":\"07615337-638b-4bda-bdae-701adb8e074c\",\"historyLength\":0}}",
+        "bytes": 153,
+        "sha256": "77d6a077c23401304b570c1deb7379e56b19b51626a135aec383c7f185c5548c"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"ef4ee624-a7b4-4ffe-96c8-68ed3cd58364\",\"result\":{\"id\":\"07615337-638b-4bda-bdae-701adb8e074c\",\"contextId\":\"858d51db-c282-4722-8554-dfd12d5eaf9e\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"message\":{\"messageId\":\"21822060-7b4f-49ec-aad8-8a67ce2b1ddd\",\"contextId\":\"858d51db-c282-4722-8554-dfd12d5eaf9e\",\"taskId\":\"07615337-638b-4bda-bdae-701adb8e074c\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"capability_unusable\",\"mediaType\":\"text/plain\"}]},\"timestamp\":\"2026-12-01T18:56:56.222Z\"},\"artifacts\":[{\"artifactId\":\"727c2069-7116-427d-ba45-84d24f36ee1c\",\"name\":\"receiver-result\",\"parts\":[{\"text\":\"{\\\"answer\\\":null,\\\"status\\\":\\\"capability_unusable\\\",\\\"target\\\":\\\"decoy/snapshots/ledger-v000-20261113\\\",\\\"task_id\\\":\\\"decoy-task-snapshot-10-v000-20261113\\\"}\",\"mediaType\":\"text/plain\"}]}]}}",
+        "bytes": 793,
+        "sha256": "8381f86d643e22133421740a546bb5ee6dc5b1b5147d79b4be48e169afc0ff03"
+      },
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200,
+      "headers": {
+        "a2a-version": "1.0"
+      }
+    },
+    {
+      "sequence": 3,
+      "role": "native_client_wire",
+      "utc": "2026-12-01T18:56:56.225Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"ef4ee624-a7b4-4ffe-96c8-68ed3cd58364\",\"method\":\"GetTask\",\"params\":{\"id\":\"07615337-638b-4bda-bdae-701adb8e074c\",\"historyLength\":0}}",
+        "bytes": 153,
+        "sha256": "77d6a077c23401304b570c1deb7379e56b19b51626a135aec383c7f185c5548c"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"ef4ee624-a7b4-4ffe-96c8-68ed3cd58364\",\"result\":{\"id\":\"07615337-638b-4bda-bdae-701adb8e074c\",\"contextId\":\"858d51db-c282-4722-8554-dfd12d5eaf9e\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"message\":{\"messageId\":\"21822060-7b4f-49ec-aad8-8a67ce2b1ddd\",\"contextId\":\"858d51db-c282-4722-8554-dfd12d5eaf9e\",\"taskId\":\"07615337-638b-4bda-bdae-701adb8e074c\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"capability_unusable\",\"mediaType\":\"text/plain\"}]},\"timestamp\":\"2026-12-01T18:56:56.222Z\"},\"artifacts\":[{\"artifactId\":\"727c2069-7116-427d-ba45-84d24f36ee1c\",\"name\":\"receiver-result\",\"parts\":[{\"text\":\"{\\\"answer\\\":null,\\\"status\\\":\\\"capability_unusable\\\",\\\"target\\\":\\\"decoy/snapshots/ledger-v000-20261113\\\",\\\"task_id\\\":\\\"decoy-task-snapshot-10-v000-20261113\\\"}\",\"mediaType\":\"text/plain\"}]}]}}",
+        "bytes": 793,
+        "sha256": "8381f86d643e22133421740a546bb5ee6dc5b1b5147d79b4be48e169afc0ff03"
+      },
+      "method": "GetTask",
+      "status": 200
+    }
+  ]
+}

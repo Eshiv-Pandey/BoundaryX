@@ -1,0 +1,100 @@
+{
+  "schema_version": "loss_handoff_pipeline_v2",
+  "status": "failed",
+  "started_utc": "2026-12-01T17:50:51.023613+00:00",
+  "completed_utc": "2026-12-01T17:53:01.533544+00:00",
+  "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "planned_stages": 11,
+  "executed_stages": 4,
+  "reproduce_local": true,
+  "live_protocol_execution": true,
+  "model_calls": 0,
+  "stages": [
+    {
+      "stage": "streaming-io-controls",
+      "command": [
+        "C:\\Users\\Nizamuddin2004\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "scripts/loss_json_io_v2.py",
+        "--self-test"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "wall_seconds": 0.4281027000397444,
+      "status": "passed",
+      "stdout_sha256": "41b0776e0a9b50eaaca7ab4695eee5947eeec0d9a2fe2cfbf9cdb86a6a186f33",
+      "stderr_sha256": "de39905887d0c1e22254a2f45fd7f2ad382b9c3841b6a39425b8846e6fdb2a28"
+    },
+    {
+      "stage": "recorded-tasks",
+      "command": [
+        "C:\\Users\\Nizamuddin2004\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "scripts/loss_json_io_v2.py",
+        "verify_loss_release_v2.py",
+        "--diagnostics",
+        "C:\\Users\\Nizamuddin2004\\OneDrive\\Desktop\\reseacher\\repro-001\\BoundaryX\\runs\\supervisor-handoff-20261113\\diagnostics-final-001",
+        "--protocol",
+        "C:\\Users\\Nizamuddin2004\\OneDrive\\Desktop\\reseacher\\repro-001\\BoundaryX\\runs\\supervisor-handoff-20261113\\protocol-main-001",
+        "--output",
+        "C:\\Users\\Nizamuddin2004\\OneDrive\\Desktop\\reseacher\\repro-001\\BoundaryX\\results\\development\\external-reproduction-001\\pipeline\\recorded-tasks"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "wall_seconds": 31.302956300089136,
+      "status": "passed",
+      "stdout_sha256": "ad7b10e66dfe7ee66a785ce01d12a4c30527142c3dff28256799fd54e8806188",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "recorded-artifacts",
+      "command": [
+        "C:\\Users\\Nizamuddin2004\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "scripts/verify_loss_parts_v2.py",
+        "--bundle",
+        "C:\\Users\\Nizamuddin2004\\OneDrive\\Desktop\\reseacher\\repro-001\\BoundaryX\\runs\\supervisor-handoff-20261113\\parts-main-001",
+        "--output",
+        "C:\\Users\\Nizamuddin2004\\OneDrive\\Desktop\\reseacher\\repro-001\\BoundaryX\\results\\development\\external-reproduction-001\\pipeline\\recorded-artifacts"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "wall_seconds": 0.7818524000467733,
+      "status": "passed",
+      "stdout_sha256": "b55145d36c02fc8163de4a9480aca3bdb16bbe89f37fc19186786b4f428a4aaa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "software",
+      "command": [
+        "C:\\Users\\Nizamuddin2004\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "scripts/check_loss_software_v2.py",
+        "--output",
+        "C:\\Users\\Nizamuddin2004\\OneDrive\\Desktop\\reseacher\\repro-001\\BoundaryX\\results\\development\\external-reproduction-001\\pipeline\\software"
+      ],
+      "exit_code": 1,
+      "error": null,
+      "wall_seconds": 97.988419399946,
+      "status": "failed",
+      "stdout_sha256": "131b7bfd2446221f6c1845233c8be0d4715ff934f8a91a30883c62f673e1f1ec",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "io_adapter_sources": [
+    {
+      "path": "scripts/run_loss_handoff_v2.py",
+      "sha256": "9cfcfdc851babb19b375199a742a52c88b4ab0d63df6fea253f9efe21a83a944"
+    },
+    {
+      "path": "scripts/loss_json_io_v2.py",
+      "sha256": "2e01625a546ce109ddd4c0ce5e8b5f984984b984b5e648dcd644e5057400dc3c"
+    },
+    {
+      "path": "tests/test_loss_json_io_v2.py",
+      "sha256": "bf10ad0c033e68daf9b5416212e13c018ae6a25b1c8b2abbd1871e2a420eeebc"
+    }
+  ],
+  "io_adapter_scope": "Only canonical output serialization is streamed; frozen task/gold/receiver/conversion/scoring source is unchanged. Five differential byte/no-overwrite/rejection controls run first.",
+  "scope": "Offline regrading and fresh software controls by default; local finite reproduction only with --reproduce; new real bridge execution only with --live. None constitutes human or held-out review."
+}

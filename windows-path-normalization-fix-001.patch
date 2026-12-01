@@ -1,0 +1,55 @@
+diff --git a/scripts/capture_loss_benchmark_inputs_v1.py b/scripts/capture_loss_benchmark_inputs_v1.py
+index ba8bfac7..faa3fd26 100644
+--- a/scripts/capture_loss_benchmark_inputs_v1.py
++++ b/scripts/capture_loss_benchmark_inputs_v1.py
+@@ -5,6 +5,7 @@ import argparse
+ from datetime import datetime, timezone
+ import hashlib
+ import json
++import os
+ from pathlib import Path, PurePosixPath, PureWindowsPath
+ import re
+ import sys
+@@ -95,12 +96,13 @@ def no_links_below(root: Path, candidate: Path) -> None:
+ 
+ def prepare_output(output: Path) -> Path:
+     """Validate the intended absolute target before any allocation mutation."""
+-    absolute = output.absolute()
++    # Normalize lexical dot segments, but retain valid Windows 8.3 aliases.
++    # Path.resolve() expands those aliases to long names, so comparing its
++    # result textually with the explicit path incorrectly rejects valid paths.
++    absolute = Path(os.path.abspath(output))
+     reject_link_ancestors(absolute)
+     if absolute.exists():
+         raise FileExistsError("portable output already exists: " + str(absolute))
+-    if absolute.resolve(strict=False) != absolute:
+-        raise ValueError("output path must resolve to its explicit absolute target")
+     return absolute
+ 
+ 
+diff --git a/tests/test_direct_comparison_v2.py b/tests/test_direct_comparison_v2.py
+index 8c584e1c..bde33d3d 100644
+--- a/tests/test_direct_comparison_v2.py
++++ b/tests/test_direct_comparison_v2.py
+@@ -97,7 +97,7 @@ class DirectComparisonHarnessTests(unittest.TestCase):
+         with patch.object(benchmark, 'replay_benchmark', side_effect=AssertionError('old replay used')):
+             result = comparison.replay(self.bundle, target)
+         self.assertEqual(result['status'], 'passed')
+-        self.assertEqual(result['source_package'], str(self.bundle / 'source/interoperability'))
++        self.assertEqual(Path(result['source_package']).resolve(), (self.bundle / 'source/interoperability').resolve())
+         self.assertEqual(result['verification']['checker'], comparison.CHECKER)
+         self.assertEqual(result['verification']['certificate_jobs_bound'], 6)
+         for first, repeated in zip(self.rows(), self.rows(target)):
+diff --git a/tests/test_shared_lifting_comparison_v3.py b/tests/test_shared_lifting_comparison_v3.py
+index f8270456..834e9f74 100644
+--- a/tests/test_shared_lifting_comparison_v3.py
++++ b/tests/test_shared_lifting_comparison_v3.py
+@@ -85,7 +85,7 @@ class SharedComparisonTests(unittest.TestCase):
+         with patch.object(benchmark, "replay_benchmark", side_effect=AssertionError("legacy replay used")):
+             result = comparison.replay(self.bundle, target)
+         self.assertEqual(result["status"], "passed")
+-        self.assertEqual(result["source_package"], str(self.bundle / "source/interoperability"))
++        self.assertEqual(Path(result["source_package"]).resolve(), (self.bundle / "source/interoperability").resolve())
+         self.assertEqual(result["verification"]["worker_jobs_bound"], 18)
+         for first, repeated in zip(self.rows(), self.rows(target)):
+             self.assertEqual(first["model_sha256"], repeated["model_sha256"])

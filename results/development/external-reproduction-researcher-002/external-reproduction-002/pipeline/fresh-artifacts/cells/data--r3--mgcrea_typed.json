@@ -1,0 +1,351 @@
+{
+  "schema_version": "loss_parts_cell_v2",
+  "case_id": "data",
+  "route": "mgcrea_typed",
+  "repetition": 3,
+  "spec": {
+    "id": "data",
+    "command": "data: benchmark-survival",
+    "expected": {
+      "data": {
+        "answer": 42,
+        "echo": "benchmark-survival"
+      },
+      "mediaType": "application/json"
+    },
+    "payload_key": "data",
+    "requirement": "Structured data answer and echo"
+  },
+  "episode_id": "data--r3--mgcrea_typed",
+  "execution_status": "recorded",
+  "required_representation_survived": false,
+  "initial": {
+    "peer": "http://127.0.0.1:53551",
+    "replied_with": "task",
+    "task": {
+      "id": "49fd2384-07dd-4e70-a602-778bfc28a970",
+      "direction": "outbound",
+      "peer": "http://127.0.0.1:53551",
+      "state": "submitted",
+      "updated_at": "2026-12-01T18:57:07.922Z",
+      "context_id": "d7f6ba2c-0091-495c-80ac-122acebb3e24",
+      "summary": "data: benchmark-survival",
+      "history_length": 1,
+      "artifact_count": 0
+    },
+    "note": "Recorded locally as an outbound task. Read the answer later with a2a_get_task(refresh: true) — the local copy is a mirror and does not update itself."
+  },
+  "receipt": {
+    "id": "49fd2384-07dd-4e70-a602-778bfc28a970",
+    "contextId": "d7f6ba2c-0091-495c-80ac-122acebb3e24"
+  },
+  "final": {
+    "id": "49fd2384-07dd-4e70-a602-778bfc28a970",
+    "direction": "outbound",
+    "peer": "http://127.0.0.1:53551",
+    "state": "completed",
+    "updated_at": "2026-12-01T18:57:07.935Z",
+    "context_id": "d7f6ba2c-0091-495c-80ac-122acebb3e24",
+    "history_length": 0,
+    "artifact_count": 1,
+    "created_at": "2026-12-01T18:57:07.922Z",
+    "history": [],
+    "artifacts": [
+      {
+        "artifact_id": "444dceee-2639-42d8-a243-fb1433c6d602",
+        "name": "data",
+        "text": ""
+      }
+    ]
+  },
+  "observed_artifact_projection": {
+    "artifact_id": "444dceee-2639-42d8-a243-fb1433c6d602",
+    "name": "data",
+    "text": ""
+  },
+  "field_checks": {
+    "data": false,
+    "mediaType": false
+  },
+  "required_payload_survived": false,
+  "recovery": {
+    "eligible": true,
+    "status": "pass",
+    "final_public_task": {
+      "id": "49fd2384-07dd-4e70-a602-778bfc28a970",
+      "contextId": "d7f6ba2c-0091-495c-80ac-122acebb3e24",
+      "status": {
+        "state": "TASK_STATE_COMPLETED",
+        "timestamp": "2026-12-01T18:57:07.921Z"
+      },
+      "artifacts": [
+        {
+          "artifactId": "444dceee-2639-42d8-a243-fb1433c6d602",
+          "name": "data",
+          "parts": [
+            {
+              "data": {
+                "answer": 42,
+                "echo": "benchmark-survival"
+              },
+              "mediaType": "application/json"
+            }
+          ]
+        }
+      ]
+    },
+    "observed_artifact": {
+      "data": {
+        "answer": 42,
+        "echo": "benchmark-survival"
+      },
+      "mediaType": "application/json"
+    },
+    "field_checks": {
+      "data": true,
+      "mediaType": true
+    },
+    "wall_ms": 4.919100000000071,
+    "wire": [
+      {
+        "role": "mcp_stdio_request",
+        "utc": "2026-12-01T18:57:07.938Z",
+        "request": {
+          "raw": "{\"method\":\"tools/call\",\"params\":{\"name\":\"a2a_request\",\"arguments\":{\"url\":\"http://127.0.0.1:53551\",\"method\":\"GetTask\",\"params\":{\"id\":\"49fd2384-07dd-4e70-a602-778bfc28a970\",\"historyLength\":0}}},\"jsonrpc\":\"2.0\",\"id\":44}",
+          "bytes": 216,
+          "sha256": "1dd2dc33b4b7ae01ea4ac156f1eb38560b4b05478a7f61485936ea1848c7b16a"
+        },
+        "response": null
+      },
+      {
+        "role": "recorder_proxy",
+        "method": "POST",
+        "path": "/a2a",
+        "status": 200,
+        "upstream_response_sha256": "8a0818886a81ec1ff3ead19d4e3ff3a3b812da993b6dab7e01672fccb73a9c14",
+        "rpc_response_bytes_unchanged": true,
+        "utc": "2026-12-01T18:57:07.942Z",
+        "request": {
+          "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"rpc-mx526noj-563rjpda\",\"method\":\"GetTask\",\"params\":{\"id\":\"49fd2384-07dd-4e70-a602-778bfc28a970\",\"historyLength\":0}}",
+          "bytes": 138,
+          "sha256": "e1d138aa3d8f2f35da2a47ea91bfada6f193fd2ce62905f80b0b6555cfb143e4"
+        },
+        "response": {
+          "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"rpc-mx526noj-563rjpda\",\"result\":{\"id\":\"49fd2384-07dd-4e70-a602-778bfc28a970\",\"contextId\":\"d7f6ba2c-0091-495c-80ac-122acebb3e24\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"timestamp\":\"2026-12-01T18:57:07.921Z\"},\"artifacts\":[{\"artifactId\":\"444dceee-2639-42d8-a243-fb1433c6d602\",\"name\":\"data\",\"parts\":[{\"data\":{\"answer\":42,\"echo\":\"benchmark-survival\"},\"mediaType\":\"application/json\"}]}]}}",
+          "bytes": 407,
+          "sha256": "8a0818886a81ec1ff3ead19d4e3ff3a3b812da993b6dab7e01672fccb73a9c14"
+        }
+      },
+      {
+        "role": "mcp_stdio_response",
+        "utc": "2026-12-01T18:57:07.943Z",
+        "request": null,
+        "response": {
+          "raw": "{\"jsonrpc\":\"2.0\",\"id\":44,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":\\\"rpc-mx526noj-563rjpda\\\",\\\"result\\\":{\\\"id\\\":\\\"49fd2384-07dd-4e70-a602-778bfc28a970\\\",\\\"contextId\\\":\\\"d7f6ba2c-0091-495c-80ac-122acebb3e24\\\",\\\"status\\\":{\\\"state\\\":\\\"TASK_STATE_COMPLETED\\\",\\\"timestamp\\\":\\\"2026-12-01T18:57:07.921Z\\\"},\\\"artifacts\\\":[{\\\"artifactId\\\":\\\"444dceee-2639-42d8-a243-fb1433c6d602\\\",\\\"name\\\":\\\"data\\\",\\\"parts\\\":[{\\\"data\\\":{\\\"answer\\\":42,\\\"echo\\\":\\\"benchmark-survival\\\"},\\\"mediaType\\\":\\\"application/json\\\"}]}]}}\"}]}}",
+          "bytes": 533,
+          "sha256": "6427c7cf28aa1dbc0e8fbec928fab048df76cb96e8346a9f00aecde2fa2fb6dc"
+        }
+      }
+    ]
+  },
+  "initial_wire": [
+    {
+      "role": "mcp_stdio_request",
+      "utc": "2026-12-01T18:57:07.918Z",
+      "request": {
+        "raw": "{\"method\":\"tools/call\",\"params\":{\"name\":\"a2a_send_message\",\"arguments\":{\"url\":\"http://127.0.0.1:53551\",\"text\":\"data: benchmark-survival\"}},\"jsonrpc\":\"2.0\",\"id\":42}",
+        "bytes": 163,
+        "sha256": "98d1e3eca62b274f4cb4c02a9ad18879cfbc97ba2c0eff0dff99e88d1fb3de7d"
+      },
+      "response": null
+    },
+    {
+      "role": "recorder_proxy",
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200,
+      "upstream_response_sha256": "18db63f333c41ce5581621846e44846ed8513aee6f3fd98d0a4997a2396fb4d1",
+      "rpc_response_bytes_unchanged": true,
+      "utc": "2026-12-01T18:57:07.921Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"method\":\"SendMessage\",\"params\":{\"message\":{\"messageId\":\"msg-mx526nny-ilpk1q6t\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"data: benchmark-survival\",\"mediaType\":\"text/plain\"}]},\"configuration\":{\"acceptedOutputModes\":[\"text/plain\",\"application/json\"],\"returnImmediately\":true}},\"id\":17}",
+        "bytes": 296,
+        "sha256": "6abc7e73fbdd50950bb9f54b0f5b9a092a84624f97745eb7e54943be3fd549cd"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":17,\"result\":{\"task\":{\"id\":\"49fd2384-07dd-4e70-a602-778bfc28a970\",\"contextId\":\"d7f6ba2c-0091-495c-80ac-122acebb3e24\",\"status\":{\"state\":\"TASK_STATE_SUBMITTED\",\"timestamp\":\"2026-12-01T18:57:07.921Z\"},\"history\":[{\"messageId\":\"msg-mx526nny-ilpk1q6t\",\"contextId\":\"d7f6ba2c-0091-495c-80ac-122acebb3e24\",\"taskId\":\"49fd2384-07dd-4e70-a602-778bfc28a970\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"data: benchmark-survival\",\"mediaType\":\"text/plain\"}]}]}}}",
+        "bytes": 460,
+        "sha256": "18db63f333c41ce5581621846e44846ed8513aee6f3fd98d0a4997a2396fb4d1"
+      }
+    },
+    {
+      "role": "mcp_stdio_response",
+      "utc": "2026-12-01T18:57:07.925Z",
+      "request": null,
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":42,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"peer\\\":\\\"http://127.0.0.1:53551\\\",\\\"replied_with\\\":\\\"task\\\",\\\"task\\\":{\\\"id\\\":\\\"49fd2384-07dd-4e70-a602-778bfc28a970\\\",\\\"direction\\\":\\\"outbound\\\",\\\"peer\\\":\\\"http://127.0.0.1:53551\\\",\\\"state\\\":\\\"submitted\\\",\\\"updated_at\\\":\\\"2026-12-01T18:57:07.922Z\\\",\\\"context_id\\\":\\\"d7f6ba2c-0091-495c-80ac-122acebb3e24\\\",\\\"summary\\\":\\\"data: benchmark-survival\\\",\\\"history_length\\\":1,\\\"artifact_count\\\":0},\\\"note\\\":\\\"Recorded locally as an outbound task. Read the answer later with a2a_get_task(refresh: true) — the local copy is a mirror and does not update itself.\\\"}\"}]}}",
+        "bytes": 631,
+        "sha256": "8018f7b472d72da75f435b09fda2d7ba79c441664feee9b3e2d2f82381fbf61d"
+      }
+    },
+    {
+      "role": "mcp_stdio_request",
+      "utc": "2026-12-01T18:57:07.926Z",
+      "request": {
+        "raw": "{\"method\":\"tools/call\",\"params\":{\"name\":\"a2a_get_task\",\"arguments\":{\"task_id\":\"49fd2384-07dd-4e70-a602-778bfc28a970\",\"refresh\":true,\"history_length\":0}},\"jsonrpc\":\"2.0\",\"id\":43}",
+        "bytes": 177,
+        "sha256": "d270260f174b12b66e12354307592026bf41320a9c164dca631cc589d5c3789a"
+      },
+      "response": null
+    },
+    {
+      "role": "recorder_proxy",
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200,
+      "upstream_response_sha256": "aeae542ab759b753de1c700dd7c8bf81af0b5c334a444de70f208a44ca08806e",
+      "rpc_response_bytes_unchanged": true,
+      "utc": "2026-12-01T18:57:07.934Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"method\":\"GetTask\",\"params\":{\"id\":\"49fd2384-07dd-4e70-a602-778bfc28a970\",\"historyLength\":0},\"id\":18}",
+        "bytes": 117,
+        "sha256": "ffc32bea30399c6657818e739f779b494ae509a5dcb344e8b4a747ea704a5d4c"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":18,\"result\":{\"id\":\"49fd2384-07dd-4e70-a602-778bfc28a970\",\"contextId\":\"d7f6ba2c-0091-495c-80ac-122acebb3e24\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"timestamp\":\"2026-12-01T18:57:07.921Z\"},\"artifacts\":[{\"artifactId\":\"444dceee-2639-42d8-a243-fb1433c6d602\",\"name\":\"data\",\"parts\":[{\"data\":{\"answer\":42,\"echo\":\"benchmark-survival\"},\"mediaType\":\"application/json\"}]}]}}",
+        "bytes": 386,
+        "sha256": "aeae542ab759b753de1c700dd7c8bf81af0b5c334a444de70f208a44ca08806e"
+      }
+    },
+    {
+      "role": "mcp_stdio_response",
+      "utc": "2026-12-01T18:57:07.938Z",
+      "request": null,
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":43,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"id\\\":\\\"49fd2384-07dd-4e70-a602-778bfc28a970\\\",\\\"direction\\\":\\\"outbound\\\",\\\"peer\\\":\\\"http://127.0.0.1:53551\\\",\\\"state\\\":\\\"completed\\\",\\\"updated_at\\\":\\\"2026-12-01T18:57:07.935Z\\\",\\\"context_id\\\":\\\"d7f6ba2c-0091-495c-80ac-122acebb3e24\\\",\\\"history_length\\\":0,\\\"artifact_count\\\":1,\\\"created_at\\\":\\\"2026-12-01T18:57:07.922Z\\\",\\\"history\\\":[],\\\"artifacts\\\":[{\\\"artifact_id\\\":\\\"444dceee-2639-42d8-a243-fb1433c6d602\\\",\\\"name\\\":\\\"data\\\",\\\"text\\\":\\\"\\\"}]}\"}]}}",
+        "bytes": 518,
+        "sha256": "2c70e0643c5b8766293db03db3fecfdece698cc79de726294cf46c5777569e25"
+      }
+    }
+  ],
+  "wall_ms": 25.776699999999437,
+  "wire": [
+    {
+      "role": "mcp_stdio_request",
+      "utc": "2026-12-01T18:57:07.918Z",
+      "request": {
+        "raw": "{\"method\":\"tools/call\",\"params\":{\"name\":\"a2a_send_message\",\"arguments\":{\"url\":\"http://127.0.0.1:53551\",\"text\":\"data: benchmark-survival\"}},\"jsonrpc\":\"2.0\",\"id\":42}",
+        "bytes": 163,
+        "sha256": "98d1e3eca62b274f4cb4c02a9ad18879cfbc97ba2c0eff0dff99e88d1fb3de7d"
+      },
+      "response": null
+    },
+    {
+      "role": "recorder_proxy",
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200,
+      "upstream_response_sha256": "18db63f333c41ce5581621846e44846ed8513aee6f3fd98d0a4997a2396fb4d1",
+      "rpc_response_bytes_unchanged": true,
+      "utc": "2026-12-01T18:57:07.921Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"method\":\"SendMessage\",\"params\":{\"message\":{\"messageId\":\"msg-mx526nny-ilpk1q6t\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"data: benchmark-survival\",\"mediaType\":\"text/plain\"}]},\"configuration\":{\"acceptedOutputModes\":[\"text/plain\",\"application/json\"],\"returnImmediately\":true}},\"id\":17}",
+        "bytes": 296,
+        "sha256": "6abc7e73fbdd50950bb9f54b0f5b9a092a84624f97745eb7e54943be3fd549cd"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":17,\"result\":{\"task\":{\"id\":\"49fd2384-07dd-4e70-a602-778bfc28a970\",\"contextId\":\"d7f6ba2c-0091-495c-80ac-122acebb3e24\",\"status\":{\"state\":\"TASK_STATE_SUBMITTED\",\"timestamp\":\"2026-12-01T18:57:07.921Z\"},\"history\":[{\"messageId\":\"msg-mx526nny-ilpk1q6t\",\"contextId\":\"d7f6ba2c-0091-495c-80ac-122acebb3e24\",\"taskId\":\"49fd2384-07dd-4e70-a602-778bfc28a970\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"data: benchmark-survival\",\"mediaType\":\"text/plain\"}]}]}}}",
+        "bytes": 460,
+        "sha256": "18db63f333c41ce5581621846e44846ed8513aee6f3fd98d0a4997a2396fb4d1"
+      }
+    },
+    {
+      "role": "mcp_stdio_response",
+      "utc": "2026-12-01T18:57:07.925Z",
+      "request": null,
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":42,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"peer\\\":\\\"http://127.0.0.1:53551\\\",\\\"replied_with\\\":\\\"task\\\",\\\"task\\\":{\\\"id\\\":\\\"49fd2384-07dd-4e70-a602-778bfc28a970\\\",\\\"direction\\\":\\\"outbound\\\",\\\"peer\\\":\\\"http://127.0.0.1:53551\\\",\\\"state\\\":\\\"submitted\\\",\\\"updated_at\\\":\\\"2026-12-01T18:57:07.922Z\\\",\\\"context_id\\\":\\\"d7f6ba2c-0091-495c-80ac-122acebb3e24\\\",\\\"summary\\\":\\\"data: benchmark-survival\\\",\\\"history_length\\\":1,\\\"artifact_count\\\":0},\\\"note\\\":\\\"Recorded locally as an outbound task. Read the answer later with a2a_get_task(refresh: true) — the local copy is a mirror and does not update itself.\\\"}\"}]}}",
+        "bytes": 631,
+        "sha256": "8018f7b472d72da75f435b09fda2d7ba79c441664feee9b3e2d2f82381fbf61d"
+      }
+    },
+    {
+      "role": "mcp_stdio_request",
+      "utc": "2026-12-01T18:57:07.926Z",
+      "request": {
+        "raw": "{\"method\":\"tools/call\",\"params\":{\"name\":\"a2a_get_task\",\"arguments\":{\"task_id\":\"49fd2384-07dd-4e70-a602-778bfc28a970\",\"refresh\":true,\"history_length\":0}},\"jsonrpc\":\"2.0\",\"id\":43}",
+        "bytes": 177,
+        "sha256": "d270260f174b12b66e12354307592026bf41320a9c164dca631cc589d5c3789a"
+      },
+      "response": null
+    },
+    {
+      "role": "recorder_proxy",
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200,
+      "upstream_response_sha256": "aeae542ab759b753de1c700dd7c8bf81af0b5c334a444de70f208a44ca08806e",
+      "rpc_response_bytes_unchanged": true,
+      "utc": "2026-12-01T18:57:07.934Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"method\":\"GetTask\",\"params\":{\"id\":\"49fd2384-07dd-4e70-a602-778bfc28a970\",\"historyLength\":0},\"id\":18}",
+        "bytes": 117,
+        "sha256": "ffc32bea30399c6657818e739f779b494ae509a5dcb344e8b4a747ea704a5d4c"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":18,\"result\":{\"id\":\"49fd2384-07dd-4e70-a602-778bfc28a970\",\"contextId\":\"d7f6ba2c-0091-495c-80ac-122acebb3e24\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"timestamp\":\"2026-12-01T18:57:07.921Z\"},\"artifacts\":[{\"artifactId\":\"444dceee-2639-42d8-a243-fb1433c6d602\",\"name\":\"data\",\"parts\":[{\"data\":{\"answer\":42,\"echo\":\"benchmark-survival\"},\"mediaType\":\"application/json\"}]}]}}",
+        "bytes": 386,
+        "sha256": "aeae542ab759b753de1c700dd7c8bf81af0b5c334a444de70f208a44ca08806e"
+      }
+    },
+    {
+      "role": "mcp_stdio_response",
+      "utc": "2026-12-01T18:57:07.938Z",
+      "request": null,
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":43,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"id\\\":\\\"49fd2384-07dd-4e70-a602-778bfc28a970\\\",\\\"direction\\\":\\\"outbound\\\",\\\"peer\\\":\\\"http://127.0.0.1:53551\\\",\\\"state\\\":\\\"completed\\\",\\\"updated_at\\\":\\\"2026-12-01T18:57:07.935Z\\\",\\\"context_id\\\":\\\"d7f6ba2c-0091-495c-80ac-122acebb3e24\\\",\\\"history_length\\\":0,\\\"artifact_count\\\":1,\\\"created_at\\\":\\\"2026-12-01T18:57:07.922Z\\\",\\\"history\\\":[],\\\"artifacts\\\":[{\\\"artifact_id\\\":\\\"444dceee-2639-42d8-a243-fb1433c6d602\\\",\\\"name\\\":\\\"data\\\",\\\"text\\\":\\\"\\\"}]}\"}]}}",
+        "bytes": 518,
+        "sha256": "2c70e0643c5b8766293db03db3fecfdece698cc79de726294cf46c5777569e25"
+      }
+    },
+    {
+      "role": "mcp_stdio_request",
+      "utc": "2026-12-01T18:57:07.938Z",
+      "request": {
+        "raw": "{\"method\":\"tools/call\",\"params\":{\"name\":\"a2a_request\",\"arguments\":{\"url\":\"http://127.0.0.1:53551\",\"method\":\"GetTask\",\"params\":{\"id\":\"49fd2384-07dd-4e70-a602-778bfc28a970\",\"historyLength\":0}}},\"jsonrpc\":\"2.0\",\"id\":44}",
+        "bytes": 216,
+        "sha256": "1dd2dc33b4b7ae01ea4ac156f1eb38560b4b05478a7f61485936ea1848c7b16a"
+      },
+      "response": null
+    },
+    {
+      "role": "recorder_proxy",
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200,
+      "upstream_response_sha256": "8a0818886a81ec1ff3ead19d4e3ff3a3b812da993b6dab7e01672fccb73a9c14",
+      "rpc_response_bytes_unchanged": true,
+      "utc": "2026-12-01T18:57:07.942Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"rpc-mx526noj-563rjpda\",\"method\":\"GetTask\",\"params\":{\"id\":\"49fd2384-07dd-4e70-a602-778bfc28a970\",\"historyLength\":0}}",
+        "bytes": 138,
+        "sha256": "e1d138aa3d8f2f35da2a47ea91bfada6f193fd2ce62905f80b0b6555cfb143e4"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"rpc-mx526noj-563rjpda\",\"result\":{\"id\":\"49fd2384-07dd-4e70-a602-778bfc28a970\",\"contextId\":\"d7f6ba2c-0091-495c-80ac-122acebb3e24\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"timestamp\":\"2026-12-01T18:57:07.921Z\"},\"artifacts\":[{\"artifactId\":\"444dceee-2639-42d8-a243-fb1433c6d602\",\"name\":\"data\",\"parts\":[{\"data\":{\"answer\":42,\"echo\":\"benchmark-survival\"},\"mediaType\":\"application/json\"}]}]}}",
+        "bytes": 407,
+        "sha256": "8a0818886a81ec1ff3ead19d4e3ff3a3b812da993b6dab7e01672fccb73a9c14"
+      }
+    },
+    {
+      "role": "mcp_stdio_response",
+      "utc": "2026-12-01T18:57:07.943Z",
+      "request": null,
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":44,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":\\\"rpc-mx526noj-563rjpda\\\",\\\"result\\\":{\\\"id\\\":\\\"49fd2384-07dd-4e70-a602-778bfc28a970\\\",\\\"contextId\\\":\\\"d7f6ba2c-0091-495c-80ac-122acebb3e24\\\",\\\"status\\\":{\\\"state\\\":\\\"TASK_STATE_COMPLETED\\\",\\\"timestamp\\\":\\\"2026-12-01T18:57:07.921Z\\\"},\\\"artifacts\\\":[{\\\"artifactId\\\":\\\"444dceee-2639-42d8-a243-fb1433c6d602\\\",\\\"name\\\":\\\"data\\\",\\\"parts\\\":[{\\\"data\\\":{\\\"answer\\\":42,\\\"echo\\\":\\\"benchmark-survival\\\"},\\\"mediaType\\\":\\\"application/json\\\"}]}]}}\"}]}}",
+        "bytes": 533,
+        "sha256": "6427c7cf28aa1dbc0e8fbec928fab048df76cb96e8346a9f00aecde2fa2fb6dc"
+      }
+    }
+  ]
+}

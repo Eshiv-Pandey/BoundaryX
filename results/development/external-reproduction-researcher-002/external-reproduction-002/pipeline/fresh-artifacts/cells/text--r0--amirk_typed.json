@@ -1,0 +1,278 @@
+{
+  "schema_version": "loss_parts_cell_v2",
+  "case_id": "text",
+  "route": "amirk_typed",
+  "repetition": 0,
+  "spec": {
+    "id": "text",
+    "command": "task: benchmark-survival",
+    "expected": {
+      "text": "lavivrus-kramhcneb",
+      "mediaType": "text/plain"
+    },
+    "payload_key": "text",
+    "requirement": "Exact text artifact; text utility is separate from full metadata fidelity"
+  },
+  "episode_id": "text--r0--amirk_typed",
+  "execution_status": "recorded",
+  "required_representation_survived": true,
+  "initial": {
+    "content": [
+      {
+        "type": "text",
+        "text": "lavivrus-kramhcneb",
+        "_meta": {
+          "io.github.amirk-s/a2a": {
+            "partKind": "text",
+            "mediaType": "text/plain",
+            "artifactId": "dde6cc7b-d6bc-48eb-a02b-d7ca4fe3ce8e",
+            "artifactName": "result"
+          }
+        }
+      }
+    ],
+    "structuredContent": {
+      "kind": "task",
+      "contextHandle": "cx_tUB509fSnNw9TebQfhdbuw",
+      "taskHandle": "tk_UnQkOd-L2674p-JhHcjQIg",
+      "a2aState": "TASK_STATE_COMPLETED",
+      "status": "completed",
+      "artifacts": [
+        {
+          "artifactId": "dde6cc7b-d6bc-48eb-a02b-d7ca4fe3ce8e",
+          "name": "result"
+        }
+      ]
+    }
+  },
+  "receipt": {
+    "id": "tk_UnQkOd-L2674p-JhHcjQIg",
+    "contextId": "cx_tUB509fSnNw9TebQfhdbuw"
+  },
+  "final": {
+    "content": [
+      {
+        "type": "text",
+        "text": "lavivrus-kramhcneb",
+        "_meta": {
+          "io.github.amirk-s/a2a": {
+            "partKind": "text",
+            "mediaType": "text/plain",
+            "artifactId": "dde6cc7b-d6bc-48eb-a02b-d7ca4fe3ce8e",
+            "artifactName": "result"
+          }
+        }
+      }
+    ],
+    "structuredContent": {
+      "kind": "task",
+      "contextHandle": "cx_tUB509fSnNw9TebQfhdbuw",
+      "taskHandle": "tk_UnQkOd-L2674p-JhHcjQIg",
+      "a2aState": "TASK_STATE_COMPLETED",
+      "status": "completed",
+      "artifacts": [
+        {
+          "artifactId": "dde6cc7b-d6bc-48eb-a02b-d7ca4fe3ce8e",
+          "name": "result"
+        }
+      ],
+      "history": []
+    }
+  },
+  "observed_artifact_projection": {
+    "text": "lavivrus-kramhcneb",
+    "mediaType": "text/plain"
+  },
+  "field_checks": {
+    "text": true,
+    "mediaType": true
+  },
+  "required_payload_survived": true,
+  "recovery": {
+    "eligible": false,
+    "status": "not_applicable"
+  },
+  "initial_wire": [
+    {
+      "role": "recorder_proxy",
+      "method": "GET",
+      "path": "/.well-known/agent-card.json",
+      "status": 200,
+      "upstream_response_sha256": "7fd6a443903d219efcb4981124ad10731eb20442a145a0e32939dcfdd2fe3d80",
+      "rpc_response_bytes_unchanged": null,
+      "utc": "2026-12-01T18:57:07.245Z",
+      "request": {
+        "raw": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "response": {
+        "raw": "{\"name\":\"Fixture Agent\",\"description\":\"Deterministic A2A v1.0.1 agent with no language model, driven by the prefix of the first text part. Covers the lifecycles no official sample exercises.\",\"supportedInterfaces\":[{\"url\":\"http://127.0.0.1:53551/a2a\",\"protocolBinding\":\"JSONRPC\",\"tenant\":\"\",\"protocolVersion\":\"1.0\"}],\"provider\":{\"organization\":\"a2a-to-mcp test bench\",\"url\":\"https://example.invalid/a2a-to-mcp\"},\"version\":\"1.0.0\",\"capabilities\":{\"streaming\":true,\"pushNotifications\":false,\"extensions\":[],\"extendedAgentCard\":false},\"securitySchemes\":{},\"securityRequirements\":[],\"defaultInputModes\":[\"text/plain\"],\"defaultOutputModes\":[\"text/plain\"],\"skills\":[{\"id\":\"echo\",\"name\":\"Echo\",\"description\":\"Answers with a direct Message (no Task) carrying the text back verbatim.\",\"tags\":[\"message\",\"deterministic\"],\"examples\":[\"echo: hello\",\"ECHO: mixed case works\"],\"inputModes\":[\"text/plain\"],\"outputModes\":[\"text/plain\"],\"securityRequirements\":[]},{\"id\":\"long-task\",\"name\":\"Long task\",\"description\":\"Runs a Task through SUBMITTED, WORKING and COMPLETED, emitting one artifact. `slow:` holds the task in WORKING so it can be canceled.\",\"tags\":[\"task\",\"streaming\",\"cancel\"],\"examples\":[\"task: reverse me\",\"slow: 2000\"],\"inputModes\":[\"text/plain\"],\"outputModes\":[\"text/plain\"],\"securityRequirements\":[]},{\"id\":\"ask\",\"name\":\"Ask for input\",\"description\":\"Parks the Task in INPUT_REQUIRED with a question, then completes it when a second message carrying the same taskId supplies the answer.\",\"tags\":[\"task\",\"input-required\",\"multi-turn\"],\"examples\":[\"ask: color\",\"ask: target region\"],\"inputModes\":[\"text/plain\"],\"outputModes\":[\"text/plain\"],\"securityRequirements\":[]},{\"id\":\"outcomes\",\"name\":\"Terminal outcomes\",\"description\":\"Drives a Task straight to REJECTED, FAILED or AUTH_REQUIRED, each with an explanatory status message. `vanish` opens a Task, moves it to WORKING and then forgets it, so the next GetTask raises TaskNotFoundError. `error: <code>` makes SendMessage fail with the typed A2A error of that code, from -32001 TaskNotFound to -32009 VersionNotSupported.\",\"tags\":[\"task\",\"errors\",\"auth-required\",\"task-not-found\",\"a2a-error-codes\"],\"examples\":[\"reject\",\"fail\",\"auth\",\"vanish\",\"error: -32004\"],\"inputModes\":[\"text/plain\"],\"outputModes\":[\"text/plain\"],\"securityRequirements\":[]},{\"id\":\"media\",\"name\":\"Non-text parts\",\"description\":\"Completes a Task whose single artifact holds a DataPart, a url file part or raw bytes, exercising every arm of the v1.0 Part oneof.\",\"tags\":[\"task\",\"artifacts\",\"parts\"],\"examples\":[\"data ping\",\"file\",\"image\"],\"inputModes\":[\"text/plain\"],\"outputModes\":[\"text/plain\",\"application/json\",\"application/pdf\",\"image/png\"],\"securityRequirements\":[]}],\"signatures\":[]}",
+        "bytes": 2703,
+        "sha256": "1ffade8b4015ea4a44ac36559ab5575fad886eedf6c6e6fc45580ac468720dbf"
+      }
+    },
+    {
+      "role": "recorder_proxy",
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200,
+      "upstream_response_sha256": "a1760fd75958535fafef0ea93b10e4b45bd4fc20bc3f3cf5de7ee3b287d6b199",
+      "rpc_response_bytes_unchanged": true,
+      "utc": "2026-12-01T18:57:07.253Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"method\":\"SendMessage\",\"params\":{\"message\":{\"messageId\":\"ead6ef8f-4980-4141-bffb-ee3f7fe74ccc\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"task: benchmark-survival\",\"mediaType\":\"text/plain\"}]},\"configuration\":{}},\"id\":1}",
+        "bytes": 230,
+        "sha256": "fc828e671b5f745e4df5705aafdfcb1d42eff32b1d10e12a1f0415ea83bebf8b"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"task\":{\"id\":\"97a59e83-6efd-4fee-9444-66b4aa709ebc\",\"contextId\":\"3f8b8430-4f50-4a1c-bd5e-28ccef6c4956\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"timestamp\":\"2026-12-01T18:57:07.252Z\"},\"artifacts\":[{\"artifactId\":\"dde6cc7b-d6bc-48eb-a02b-d7ca4fe3ce8e\",\"name\":\"result\",\"parts\":[{\"text\":\"lavivrus-kramhcneb\",\"mediaType\":\"text/plain\"}]}],\"history\":[{\"messageId\":\"ead6ef8f-4980-4141-bffb-ee3f7fe74ccc\",\"contextId\":\"3f8b8430-4f50-4a1c-bd5e-28ccef6c4956\",\"taskId\":\"97a59e83-6efd-4fee-9444-66b4aa709ebc\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"task: benchmark-survival\",\"mediaType\":\"text/plain\"}]},{\"messageId\":\"38e5091d-1e75-488f-ad21-76283e435f3a\",\"contextId\":\"3f8b8430-4f50-4a1c-bd5e-28ccef6c4956\",\"taskId\":\"97a59e83-6efd-4fee-9444-66b4aa709ebc\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"Working on it.\",\"mediaType\":\"text/plain\"}]}]}}}",
+        "bytes": 856,
+        "sha256": "a1760fd75958535fafef0ea93b10e4b45bd4fc20bc3f3cf5de7ee3b287d6b199"
+      }
+    },
+    {
+      "role": "mcp_http",
+      "method": "tools/call",
+      "status": 200,
+      "utc": "2026-12-01T18:57:07.256Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"b4dd6ecd-7732-4cb7-8c3d-25c7d19a2b27\",\"method\":\"tools/call\",\"params\":{\"name\":\"a2a_send_message\",\"arguments\":{\"agent\":\"fixture\",\"text\":\"task: benchmark-survival\"}}}",
+        "bytes": 186,
+        "sha256": "596db2a363b9de6a29880f88bf0699441f6c38c556ccb401cb98792be0978442"
+      },
+      "response": {
+        "raw": "event: message\ndata: {\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"lavivrus-kramhcneb\",\"_meta\":{\"io.github.amirk-s/a2a\":{\"partKind\":\"text\",\"mediaType\":\"text/plain\",\"artifactId\":\"dde6cc7b-d6bc-48eb-a02b-d7ca4fe3ce8e\",\"artifactName\":\"result\"}}}],\"structuredContent\":{\"kind\":\"task\",\"contextHandle\":\"cx_tUB509fSnNw9TebQfhdbuw\",\"taskHandle\":\"tk_UnQkOd-L2674p-JhHcjQIg\",\"a2aState\":\"TASK_STATE_COMPLETED\",\"status\":\"completed\",\"artifacts\":[{\"artifactId\":\"dde6cc7b-d6bc-48eb-a02b-d7ca4fe3ce8e\",\"name\":\"result\"}]}},\"jsonrpc\":\"2.0\",\"id\":\"b4dd6ecd-7732-4cb7-8c3d-25c7d19a2b27\"}\n\n",
+        "bytes": 566,
+        "sha256": "919c8159cdfa199db49247007570a82dbd142b5ddc59df13de6ae6e5a83a1950"
+      }
+    },
+    {
+      "role": "recorder_proxy",
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200,
+      "upstream_response_sha256": "300d4f594f009897b35ae9c439e5dc5c79719ae6f09082b8df91da059755c8b9",
+      "rpc_response_bytes_unchanged": true,
+      "utc": "2026-12-01T18:57:07.266Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"method\":\"GetTask\",\"params\":{\"id\":\"97a59e83-6efd-4fee-9444-66b4aa709ebc\",\"historyLength\":0},\"id\":2}",
+        "bytes": 116,
+        "sha256": "a80aedcd617a0d2f12872a87476c448b9bc4c823eed9c782ec0252e268187560"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"id\":\"97a59e83-6efd-4fee-9444-66b4aa709ebc\",\"contextId\":\"3f8b8430-4f50-4a1c-bd5e-28ccef6c4956\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"timestamp\":\"2026-12-01T18:57:07.252Z\"},\"artifacts\":[{\"artifactId\":\"dde6cc7b-d6bc-48eb-a02b-d7ca4fe3ce8e\",\"name\":\"result\",\"parts\":[{\"text\":\"lavivrus-kramhcneb\",\"mediaType\":\"text/plain\"}]}]}}",
+        "bytes": 360,
+        "sha256": "300d4f594f009897b35ae9c439e5dc5c79719ae6f09082b8df91da059755c8b9"
+      }
+    },
+    {
+      "role": "mcp_http",
+      "method": "tools/call",
+      "status": 200,
+      "utc": "2026-12-01T18:57:07.269Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"2b50d5ee-4e35-40db-b7f5-52bbbc347b9d\",\"method\":\"tools/call\",\"params\":{\"name\":\"a2a_get_task\",\"arguments\":{\"agent\":\"fixture\",\"taskHandle\":\"tk_UnQkOd-L2674p-JhHcjQIg\",\"historyLength\":0}}}",
+        "bytes": 207,
+        "sha256": "614f120307fee6d4b50f575e9c6e342919922eb3626b75f65b3b74354984c793"
+      },
+      "response": {
+        "raw": "event: message\ndata: {\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"lavivrus-kramhcneb\",\"_meta\":{\"io.github.amirk-s/a2a\":{\"partKind\":\"text\",\"mediaType\":\"text/plain\",\"artifactId\":\"dde6cc7b-d6bc-48eb-a02b-d7ca4fe3ce8e\",\"artifactName\":\"result\"}}}],\"structuredContent\":{\"kind\":\"task\",\"contextHandle\":\"cx_tUB509fSnNw9TebQfhdbuw\",\"taskHandle\":\"tk_UnQkOd-L2674p-JhHcjQIg\",\"a2aState\":\"TASK_STATE_COMPLETED\",\"status\":\"completed\",\"artifacts\":[{\"artifactId\":\"dde6cc7b-d6bc-48eb-a02b-d7ca4fe3ce8e\",\"name\":\"result\"}],\"history\":[]}},\"jsonrpc\":\"2.0\",\"id\":\"2b50d5ee-4e35-40db-b7f5-52bbbc347b9d\"}\n\n",
+        "bytes": 579,
+        "sha256": "465f88e85d5edc426e5214c78cf4e5bfed81990bccd8b14e40539cd3656df1bd"
+      }
+    }
+  ],
+  "wall_ms": 35.183099999999286,
+  "wire": [
+    {
+      "role": "recorder_proxy",
+      "method": "GET",
+      "path": "/.well-known/agent-card.json",
+      "status": 200,
+      "upstream_response_sha256": "7fd6a443903d219efcb4981124ad10731eb20442a145a0e32939dcfdd2fe3d80",
+      "rpc_response_bytes_unchanged": null,
+      "utc": "2026-12-01T18:57:07.245Z",
+      "request": {
+        "raw": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "response": {
+        "raw": "{\"name\":\"Fixture Agent\",\"description\":\"Deterministic A2A v1.0.1 agent with no language model, driven by the prefix of the first text part. Covers the lifecycles no official sample exercises.\",\"supportedInterfaces\":[{\"url\":\"http://127.0.0.1:53551/a2a\",\"protocolBinding\":\"JSONRPC\",\"tenant\":\"\",\"protocolVersion\":\"1.0\"}],\"provider\":{\"organization\":\"a2a-to-mcp test bench\",\"url\":\"https://example.invalid/a2a-to-mcp\"},\"version\":\"1.0.0\",\"capabilities\":{\"streaming\":true,\"pushNotifications\":false,\"extensions\":[],\"extendedAgentCard\":false},\"securitySchemes\":{},\"securityRequirements\":[],\"defaultInputModes\":[\"text/plain\"],\"defaultOutputModes\":[\"text/plain\"],\"skills\":[{\"id\":\"echo\",\"name\":\"Echo\",\"description\":\"Answers with a direct Message (no Task) carrying the text back verbatim.\",\"tags\":[\"message\",\"deterministic\"],\"examples\":[\"echo: hello\",\"ECHO: mixed case works\"],\"inputModes\":[\"text/plain\"],\"outputModes\":[\"text/plain\"],\"securityRequirements\":[]},{\"id\":\"long-task\",\"name\":\"Long task\",\"description\":\"Runs a Task through SUBMITTED, WORKING and COMPLETED, emitting one artifact. `slow:` holds the task in WORKING so it can be canceled.\",\"tags\":[\"task\",\"streaming\",\"cancel\"],\"examples\":[\"task: reverse me\",\"slow: 2000\"],\"inputModes\":[\"text/plain\"],\"outputModes\":[\"text/plain\"],\"securityRequirements\":[]},{\"id\":\"ask\",\"name\":\"Ask for input\",\"description\":\"Parks the Task in INPUT_REQUIRED with a question, then completes it when a second message carrying the same taskId supplies the answer.\",\"tags\":[\"task\",\"input-required\",\"multi-turn\"],\"examples\":[\"ask: color\",\"ask: target region\"],\"inputModes\":[\"text/plain\"],\"outputModes\":[\"text/plain\"],\"securityRequirements\":[]},{\"id\":\"outcomes\",\"name\":\"Terminal outcomes\",\"description\":\"Drives a Task straight to REJECTED, FAILED or AUTH_REQUIRED, each with an explanatory status message. `vanish` opens a Task, moves it to WORKING and then forgets it, so the next GetTask raises TaskNotFoundError. `error: <code>` makes SendMessage fail with the typed A2A error of that code, from -32001 TaskNotFound to -32009 VersionNotSupported.\",\"tags\":[\"task\",\"errors\",\"auth-required\",\"task-not-found\",\"a2a-error-codes\"],\"examples\":[\"reject\",\"fail\",\"auth\",\"vanish\",\"error: -32004\"],\"inputModes\":[\"text/plain\"],\"outputModes\":[\"text/plain\"],\"securityRequirements\":[]},{\"id\":\"media\",\"name\":\"Non-text parts\",\"description\":\"Completes a Task whose single artifact holds a DataPart, a url file part or raw bytes, exercising every arm of the v1.0 Part oneof.\",\"tags\":[\"task\",\"artifacts\",\"parts\"],\"examples\":[\"data ping\",\"file\",\"image\"],\"inputModes\":[\"text/plain\"],\"outputModes\":[\"text/plain\",\"application/json\",\"application/pdf\",\"image/png\"],\"securityRequirements\":[]}],\"signatures\":[]}",
+        "bytes": 2703,
+        "sha256": "1ffade8b4015ea4a44ac36559ab5575fad886eedf6c6e6fc45580ac468720dbf"
+      }
+    },
+    {
+      "role": "recorder_proxy",
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200,
+      "upstream_response_sha256": "a1760fd75958535fafef0ea93b10e4b45bd4fc20bc3f3cf5de7ee3b287d6b199",
+      "rpc_response_bytes_unchanged": true,
+      "utc": "2026-12-01T18:57:07.253Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"method\":\"SendMessage\",\"params\":{\"message\":{\"messageId\":\"ead6ef8f-4980-4141-bffb-ee3f7fe74ccc\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"task: benchmark-survival\",\"mediaType\":\"text/plain\"}]},\"configuration\":{}},\"id\":1}",
+        "bytes": 230,
+        "sha256": "fc828e671b5f745e4df5705aafdfcb1d42eff32b1d10e12a1f0415ea83bebf8b"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"task\":{\"id\":\"97a59e83-6efd-4fee-9444-66b4aa709ebc\",\"contextId\":\"3f8b8430-4f50-4a1c-bd5e-28ccef6c4956\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"timestamp\":\"2026-12-01T18:57:07.252Z\"},\"artifacts\":[{\"artifactId\":\"dde6cc7b-d6bc-48eb-a02b-d7ca4fe3ce8e\",\"name\":\"result\",\"parts\":[{\"text\":\"lavivrus-kramhcneb\",\"mediaType\":\"text/plain\"}]}],\"history\":[{\"messageId\":\"ead6ef8f-4980-4141-bffb-ee3f7fe74ccc\",\"contextId\":\"3f8b8430-4f50-4a1c-bd5e-28ccef6c4956\",\"taskId\":\"97a59e83-6efd-4fee-9444-66b4aa709ebc\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"task: benchmark-survival\",\"mediaType\":\"text/plain\"}]},{\"messageId\":\"38e5091d-1e75-488f-ad21-76283e435f3a\",\"contextId\":\"3f8b8430-4f50-4a1c-bd5e-28ccef6c4956\",\"taskId\":\"97a59e83-6efd-4fee-9444-66b4aa709ebc\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"Working on it.\",\"mediaType\":\"text/plain\"}]}]}}}",
+        "bytes": 856,
+        "sha256": "a1760fd75958535fafef0ea93b10e4b45bd4fc20bc3f3cf5de7ee3b287d6b199"
+      }
+    },
+    {
+      "role": "mcp_http",
+      "method": "tools/call",
+      "status": 200,
+      "utc": "2026-12-01T18:57:07.256Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"b4dd6ecd-7732-4cb7-8c3d-25c7d19a2b27\",\"method\":\"tools/call\",\"params\":{\"name\":\"a2a_send_message\",\"arguments\":{\"agent\":\"fixture\",\"text\":\"task: benchmark-survival\"}}}",
+        "bytes": 186,
+        "sha256": "596db2a363b9de6a29880f88bf0699441f6c38c556ccb401cb98792be0978442"
+      },
+      "response": {
+        "raw": "event: message\ndata: {\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"lavivrus-kramhcneb\",\"_meta\":{\"io.github.amirk-s/a2a\":{\"partKind\":\"text\",\"mediaType\":\"text/plain\",\"artifactId\":\"dde6cc7b-d6bc-48eb-a02b-d7ca4fe3ce8e\",\"artifactName\":\"result\"}}}],\"structuredContent\":{\"kind\":\"task\",\"contextHandle\":\"cx_tUB509fSnNw9TebQfhdbuw\",\"taskHandle\":\"tk_UnQkOd-L2674p-JhHcjQIg\",\"a2aState\":\"TASK_STATE_COMPLETED\",\"status\":\"completed\",\"artifacts\":[{\"artifactId\":\"dde6cc7b-d6bc-48eb-a02b-d7ca4fe3ce8e\",\"name\":\"result\"}]}},\"jsonrpc\":\"2.0\",\"id\":\"b4dd6ecd-7732-4cb7-8c3d-25c7d19a2b27\"}\n\n",
+        "bytes": 566,
+        "sha256": "919c8159cdfa199db49247007570a82dbd142b5ddc59df13de6ae6e5a83a1950"
+      }
+    },
+    {
+      "role": "recorder_proxy",
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200,
+      "upstream_response_sha256": "300d4f594f009897b35ae9c439e5dc5c79719ae6f09082b8df91da059755c8b9",
+      "rpc_response_bytes_unchanged": true,
+      "utc": "2026-12-01T18:57:07.266Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"method\":\"GetTask\",\"params\":{\"id\":\"97a59e83-6efd-4fee-9444-66b4aa709ebc\",\"historyLength\":0},\"id\":2}",
+        "bytes": 116,
+        "sha256": "a80aedcd617a0d2f12872a87476c448b9bc4c823eed9c782ec0252e268187560"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"id\":\"97a59e83-6efd-4fee-9444-66b4aa709ebc\",\"contextId\":\"3f8b8430-4f50-4a1c-bd5e-28ccef6c4956\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"timestamp\":\"2026-12-01T18:57:07.252Z\"},\"artifacts\":[{\"artifactId\":\"dde6cc7b-d6bc-48eb-a02b-d7ca4fe3ce8e\",\"name\":\"result\",\"parts\":[{\"text\":\"lavivrus-kramhcneb\",\"mediaType\":\"text/plain\"}]}]}}",
+        "bytes": 360,
+        "sha256": "300d4f594f009897b35ae9c439e5dc5c79719ae6f09082b8df91da059755c8b9"
+      }
+    },
+    {
+      "role": "mcp_http",
+      "method": "tools/call",
+      "status": 200,
+      "utc": "2026-12-01T18:57:07.269Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"2b50d5ee-4e35-40db-b7f5-52bbbc347b9d\",\"method\":\"tools/call\",\"params\":{\"name\":\"a2a_get_task\",\"arguments\":{\"agent\":\"fixture\",\"taskHandle\":\"tk_UnQkOd-L2674p-JhHcjQIg\",\"historyLength\":0}}}",
+        "bytes": 207,
+        "sha256": "614f120307fee6d4b50f575e9c6e342919922eb3626b75f65b3b74354984c793"
+      },
+      "response": {
+        "raw": "event: message\ndata: {\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"lavivrus-kramhcneb\",\"_meta\":{\"io.github.amirk-s/a2a\":{\"partKind\":\"text\",\"mediaType\":\"text/plain\",\"artifactId\":\"dde6cc7b-d6bc-48eb-a02b-d7ca4fe3ce8e\",\"artifactName\":\"result\"}}}],\"structuredContent\":{\"kind\":\"task\",\"contextHandle\":\"cx_tUB509fSnNw9TebQfhdbuw\",\"taskHandle\":\"tk_UnQkOd-L2674p-JhHcjQIg\",\"a2aState\":\"TASK_STATE_COMPLETED\",\"status\":\"completed\",\"artifacts\":[{\"artifactId\":\"dde6cc7b-d6bc-48eb-a02b-d7ca4fe3ce8e\",\"name\":\"result\"}],\"history\":[]}},\"jsonrpc\":\"2.0\",\"id\":\"2b50d5ee-4e35-40db-b7f5-52bbbc347b9d\"}\n\n",
+        "bytes": 579,
+        "sha256": "465f88e85d5edc426e5214c78cf4e5bfed81990bccd8b14e40539cd3656df1bd"
+      }
+    }
+  ]
+}

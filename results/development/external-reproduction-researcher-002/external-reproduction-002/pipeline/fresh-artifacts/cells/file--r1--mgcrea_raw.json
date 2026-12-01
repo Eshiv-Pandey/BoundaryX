@@ -1,0 +1,255 @@
+{
+  "schema_version": "loss_parts_cell_v2",
+  "case_id": "file",
+  "route": "mgcrea_raw",
+  "repetition": 1,
+  "spec": {
+    "id": "file",
+    "command": "file",
+    "expected": {
+      "url": "https://example.invalid/files/report.pdf",
+      "filename": "report.pdf",
+      "mediaType": "application/pdf"
+    },
+    "payload_key": "url",
+    "requirement": "File URI, name and media type; file bytes are not fetched"
+  },
+  "episode_id": "file--r1--mgcrea_raw",
+  "execution_status": "recorded",
+  "required_representation_survived": true,
+  "initial": {
+    "id": "a83581bd-6d55-4b72-a4b6-48f8e68e8277",
+    "contextId": "7104c936-6e91-4377-ab7e-61d0e5cfa02a",
+    "status": {
+      "state": "TASK_STATE_COMPLETED",
+      "timestamp": "2026-12-01T18:57:08.144Z"
+    },
+    "artifacts": [
+      {
+        "artifactId": "a208ff6c-ebe6-46b2-b7e1-47bfa42020c3",
+        "name": "file",
+        "parts": [
+          {
+            "url": "https://example.invalid/files/report.pdf",
+            "filename": "report.pdf",
+            "mediaType": "application/pdf"
+          }
+        ]
+      }
+    ],
+    "history": [
+      {
+        "messageId": "5cc6d5a1-5979-480f-80b7-fd231cfd25ed",
+        "contextId": "7104c936-6e91-4377-ab7e-61d0e5cfa02a",
+        "taskId": "a83581bd-6d55-4b72-a4b6-48f8e68e8277",
+        "role": "ROLE_USER",
+        "parts": [
+          {
+            "text": "file"
+          }
+        ]
+      }
+    ]
+  },
+  "receipt": {
+    "id": "a83581bd-6d55-4b72-a4b6-48f8e68e8277",
+    "contextId": "7104c936-6e91-4377-ab7e-61d0e5cfa02a"
+  },
+  "final": {
+    "id": "a83581bd-6d55-4b72-a4b6-48f8e68e8277",
+    "contextId": "7104c936-6e91-4377-ab7e-61d0e5cfa02a",
+    "status": {
+      "state": "TASK_STATE_COMPLETED",
+      "timestamp": "2026-12-01T18:57:08.144Z"
+    },
+    "artifacts": [
+      {
+        "artifactId": "a208ff6c-ebe6-46b2-b7e1-47bfa42020c3",
+        "name": "file",
+        "parts": [
+          {
+            "url": "https://example.invalid/files/report.pdf",
+            "filename": "report.pdf",
+            "mediaType": "application/pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "observed_artifact_projection": {
+    "url": "https://example.invalid/files/report.pdf",
+    "filename": "report.pdf",
+    "mediaType": "application/pdf"
+  },
+  "field_checks": {
+    "url": true,
+    "filename": true,
+    "mediaType": true
+  },
+  "required_payload_survived": true,
+  "recovery": {
+    "eligible": false,
+    "status": "not_applicable"
+  },
+  "initial_wire": [
+    {
+      "role": "mcp_stdio_request",
+      "utc": "2026-12-01T18:57:08.140Z",
+      "request": {
+        "raw": "{\"method\":\"tools/call\",\"params\":{\"name\":\"a2a_request\",\"arguments\":{\"url\":\"http://127.0.0.1:53551\",\"method\":\"SendMessage\",\"params\":{\"message\":{\"role\":\"ROLE_USER\",\"messageId\":\"5cc6d5a1-5979-480f-80b7-fd231cfd25ed\",\"parts\":[{\"text\":\"file\"}]}}}},\"jsonrpc\":\"2.0\",\"id\":60}",
+        "bytes": 266,
+        "sha256": "4bace9436eeac78dbb9c82e19a971dd7a6e7fbf9b926eaf6928b160bc0961dc7"
+      },
+      "response": null
+    },
+    {
+      "role": "recorder_proxy",
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200,
+      "upstream_response_sha256": "fcef701b98f89e5e36c9e7e38278c2f4070d68ecf5af248298350284d8590236",
+      "rpc_response_bytes_unchanged": true,
+      "utc": "2026-12-01T18:57:08.144Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"rpc-mx526nu5-9wkfbopp\",\"method\":\"SendMessage\",\"params\":{\"message\":{\"role\":\"ROLE_USER\",\"messageId\":\"5cc6d5a1-5979-480f-80b7-fd231cfd25ed\",\"parts\":[{\"text\":\"file\"}]}}}",
+        "bytes": 188,
+        "sha256": "1b3b6f3d4b89238ecaea5704a49b4d273403310ac4cc463f964b2818b0c236ca"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"rpc-mx526nu5-9wkfbopp\",\"result\":{\"task\":{\"id\":\"a83581bd-6d55-4b72-a4b6-48f8e68e8277\",\"contextId\":\"7104c936-6e91-4377-ab7e-61d0e5cfa02a\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"timestamp\":\"2026-12-01T18:57:08.144Z\"},\"artifacts\":[{\"artifactId\":\"a208ff6c-ebe6-46b2-b7e1-47bfa42020c3\",\"name\":\"file\",\"parts\":[{\"url\":\"https://example.invalid/files/report.pdf\",\"filename\":\"report.pdf\",\"mediaType\":\"application/pdf\"}]}],\"history\":[{\"messageId\":\"5cc6d5a1-5979-480f-80b7-fd231cfd25ed\",\"contextId\":\"7104c936-6e91-4377-ab7e-61d0e5cfa02a\",\"taskId\":\"a83581bd-6d55-4b72-a4b6-48f8e68e8277\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"file\"}]}]}}}",
+        "bytes": 648,
+        "sha256": "fcef701b98f89e5e36c9e7e38278c2f4070d68ecf5af248298350284d8590236"
+      }
+    },
+    {
+      "role": "mcp_stdio_response",
+      "utc": "2026-12-01T18:57:08.145Z",
+      "request": null,
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":60,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":\\\"rpc-mx526nu5-9wkfbopp\\\",\\\"result\\\":{\\\"task\\\":{\\\"id\\\":\\\"a83581bd-6d55-4b72-a4b6-48f8e68e8277\\\",\\\"contextId\\\":\\\"7104c936-6e91-4377-ab7e-61d0e5cfa02a\\\",\\\"status\\\":{\\\"state\\\":\\\"TASK_STATE_COMPLETED\\\",\\\"timestamp\\\":\\\"2026-12-01T18:57:08.144Z\\\"},\\\"artifacts\\\":[{\\\"artifactId\\\":\\\"a208ff6c-ebe6-46b2-b7e1-47bfa42020c3\\\",\\\"name\\\":\\\"file\\\",\\\"parts\\\":[{\\\"url\\\":\\\"https://example.invalid/files/report.pdf\\\",\\\"filename\\\":\\\"report.pdf\\\",\\\"mediaType\\\":\\\"application/pdf\\\"}]}],\\\"history\\\":[{\\\"messageId\\\":\\\"5cc6d5a1-5979-480f-80b7-fd231cfd25ed\\\",\\\"contextId\\\":\\\"7104c936-6e91-4377-ab7e-61d0e5cfa02a\\\",\\\"taskId\\\":\\\"a83581bd-6d55-4b72-a4b6-48f8e68e8277\\\",\\\"role\\\":\\\"ROLE_USER\\\",\\\"parts\\\":[{\\\"text\\\":\\\"file\\\"}]}]}}}\"}]}}",
+        "bytes": 800,
+        "sha256": "4d096f037b1eb6ccdd4363a87fc8c7d8b54df72542177819a7463f4ced03678c"
+      }
+    },
+    {
+      "role": "mcp_stdio_request",
+      "utc": "2026-12-01T18:57:08.145Z",
+      "request": {
+        "raw": "{\"method\":\"tools/call\",\"params\":{\"name\":\"a2a_request\",\"arguments\":{\"url\":\"http://127.0.0.1:53551\",\"method\":\"GetTask\",\"params\":{\"id\":\"a83581bd-6d55-4b72-a4b6-48f8e68e8277\",\"historyLength\":0}}},\"jsonrpc\":\"2.0\",\"id\":61}",
+        "bytes": 216,
+        "sha256": "7ebc3496577d3b6ad55ba262991303c75026d3cba968ad88c6cf1bba1d26584d"
+      },
+      "response": null
+    },
+    {
+      "role": "recorder_proxy",
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200,
+      "upstream_response_sha256": "94d5d037d6dc0e9d32ded0a705c0ab9356ecaf9595aea80bdf475a47ed9dae39",
+      "rpc_response_bytes_unchanged": true,
+      "utc": "2026-12-01T18:57:08.148Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"rpc-mx526nua-qz1f8l29\",\"method\":\"GetTask\",\"params\":{\"id\":\"a83581bd-6d55-4b72-a4b6-48f8e68e8277\",\"historyLength\":0}}",
+        "bytes": 138,
+        "sha256": "d46230cd6511c2b4fcbb5ffa681386bb2a1d3ed7ed676c9bbee4d5797ef774b4"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"rpc-mx526nua-qz1f8l29\",\"result\":{\"id\":\"a83581bd-6d55-4b72-a4b6-48f8e68e8277\",\"contextId\":\"7104c936-6e91-4377-ab7e-61d0e5cfa02a\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"timestamp\":\"2026-12-01T18:57:08.144Z\"},\"artifacts\":[{\"artifactId\":\"a208ff6c-ebe6-46b2-b7e1-47bfa42020c3\",\"name\":\"file\",\"parts\":[{\"url\":\"https://example.invalid/files/report.pdf\",\"filename\":\"report.pdf\",\"mediaType\":\"application/pdf\"}]}]}}",
+        "bytes": 430,
+        "sha256": "94d5d037d6dc0e9d32ded0a705c0ab9356ecaf9595aea80bdf475a47ed9dae39"
+      }
+    },
+    {
+      "role": "mcp_stdio_response",
+      "utc": "2026-12-01T18:57:08.149Z",
+      "request": null,
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":61,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":\\\"rpc-mx526nua-qz1f8l29\\\",\\\"result\\\":{\\\"id\\\":\\\"a83581bd-6d55-4b72-a4b6-48f8e68e8277\\\",\\\"contextId\\\":\\\"7104c936-6e91-4377-ab7e-61d0e5cfa02a\\\",\\\"status\\\":{\\\"state\\\":\\\"TASK_STATE_COMPLETED\\\",\\\"timestamp\\\":\\\"2026-12-01T18:57:08.144Z\\\"},\\\"artifacts\\\":[{\\\"artifactId\\\":\\\"a208ff6c-ebe6-46b2-b7e1-47bfa42020c3\\\",\\\"name\\\":\\\"file\\\",\\\"parts\\\":[{\\\"url\\\":\\\"https://example.invalid/files/report.pdf\\\",\\\"filename\\\":\\\"report.pdf\\\",\\\"mediaType\\\":\\\"application/pdf\\\"}]}]}}\"}]}}",
+        "bytes": 556,
+        "sha256": "dd4104b13cb8f61d30405fb4ac44d55bd174feae551410086e92bcfb03fb5996"
+      }
+    }
+  ],
+  "wall_ms": 9.892100000000028,
+  "wire": [
+    {
+      "role": "mcp_stdio_request",
+      "utc": "2026-12-01T18:57:08.140Z",
+      "request": {
+        "raw": "{\"method\":\"tools/call\",\"params\":{\"name\":\"a2a_request\",\"arguments\":{\"url\":\"http://127.0.0.1:53551\",\"method\":\"SendMessage\",\"params\":{\"message\":{\"role\":\"ROLE_USER\",\"messageId\":\"5cc6d5a1-5979-480f-80b7-fd231cfd25ed\",\"parts\":[{\"text\":\"file\"}]}}}},\"jsonrpc\":\"2.0\",\"id\":60}",
+        "bytes": 266,
+        "sha256": "4bace9436eeac78dbb9c82e19a971dd7a6e7fbf9b926eaf6928b160bc0961dc7"
+      },
+      "response": null
+    },
+    {
+      "role": "recorder_proxy",
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200,
+      "upstream_response_sha256": "fcef701b98f89e5e36c9e7e38278c2f4070d68ecf5af248298350284d8590236",
+      "rpc_response_bytes_unchanged": true,
+      "utc": "2026-12-01T18:57:08.144Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"rpc-mx526nu5-9wkfbopp\",\"method\":\"SendMessage\",\"params\":{\"message\":{\"role\":\"ROLE_USER\",\"messageId\":\"5cc6d5a1-5979-480f-80b7-fd231cfd25ed\",\"parts\":[{\"text\":\"file\"}]}}}",
+        "bytes": 188,
+        "sha256": "1b3b6f3d4b89238ecaea5704a49b4d273403310ac4cc463f964b2818b0c236ca"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"rpc-mx526nu5-9wkfbopp\",\"result\":{\"task\":{\"id\":\"a83581bd-6d55-4b72-a4b6-48f8e68e8277\",\"contextId\":\"7104c936-6e91-4377-ab7e-61d0e5cfa02a\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"timestamp\":\"2026-12-01T18:57:08.144Z\"},\"artifacts\":[{\"artifactId\":\"a208ff6c-ebe6-46b2-b7e1-47bfa42020c3\",\"name\":\"file\",\"parts\":[{\"url\":\"https://example.invalid/files/report.pdf\",\"filename\":\"report.pdf\",\"mediaType\":\"application/pdf\"}]}],\"history\":[{\"messageId\":\"5cc6d5a1-5979-480f-80b7-fd231cfd25ed\",\"contextId\":\"7104c936-6e91-4377-ab7e-61d0e5cfa02a\",\"taskId\":\"a83581bd-6d55-4b72-a4b6-48f8e68e8277\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"file\"}]}]}}}",
+        "bytes": 648,
+        "sha256": "fcef701b98f89e5e36c9e7e38278c2f4070d68ecf5af248298350284d8590236"
+      }
+    },
+    {
+      "role": "mcp_stdio_response",
+      "utc": "2026-12-01T18:57:08.145Z",
+      "request": null,
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":60,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":\\\"rpc-mx526nu5-9wkfbopp\\\",\\\"result\\\":{\\\"task\\\":{\\\"id\\\":\\\"a83581bd-6d55-4b72-a4b6-48f8e68e8277\\\",\\\"contextId\\\":\\\"7104c936-6e91-4377-ab7e-61d0e5cfa02a\\\",\\\"status\\\":{\\\"state\\\":\\\"TASK_STATE_COMPLETED\\\",\\\"timestamp\\\":\\\"2026-12-01T18:57:08.144Z\\\"},\\\"artifacts\\\":[{\\\"artifactId\\\":\\\"a208ff6c-ebe6-46b2-b7e1-47bfa42020c3\\\",\\\"name\\\":\\\"file\\\",\\\"parts\\\":[{\\\"url\\\":\\\"https://example.invalid/files/report.pdf\\\",\\\"filename\\\":\\\"report.pdf\\\",\\\"mediaType\\\":\\\"application/pdf\\\"}]}],\\\"history\\\":[{\\\"messageId\\\":\\\"5cc6d5a1-5979-480f-80b7-fd231cfd25ed\\\",\\\"contextId\\\":\\\"7104c936-6e91-4377-ab7e-61d0e5cfa02a\\\",\\\"taskId\\\":\\\"a83581bd-6d55-4b72-a4b6-48f8e68e8277\\\",\\\"role\\\":\\\"ROLE_USER\\\",\\\"parts\\\":[{\\\"text\\\":\\\"file\\\"}]}]}}}\"}]}}",
+        "bytes": 800,
+        "sha256": "4d096f037b1eb6ccdd4363a87fc8c7d8b54df72542177819a7463f4ced03678c"
+      }
+    },
+    {
+      "role": "mcp_stdio_request",
+      "utc": "2026-12-01T18:57:08.145Z",
+      "request": {
+        "raw": "{\"method\":\"tools/call\",\"params\":{\"name\":\"a2a_request\",\"arguments\":{\"url\":\"http://127.0.0.1:53551\",\"method\":\"GetTask\",\"params\":{\"id\":\"a83581bd-6d55-4b72-a4b6-48f8e68e8277\",\"historyLength\":0}}},\"jsonrpc\":\"2.0\",\"id\":61}",
+        "bytes": 216,
+        "sha256": "7ebc3496577d3b6ad55ba262991303c75026d3cba968ad88c6cf1bba1d26584d"
+      },
+      "response": null
+    },
+    {
+      "role": "recorder_proxy",
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200,
+      "upstream_response_sha256": "94d5d037d6dc0e9d32ded0a705c0ab9356ecaf9595aea80bdf475a47ed9dae39",
+      "rpc_response_bytes_unchanged": true,
+      "utc": "2026-12-01T18:57:08.148Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"rpc-mx526nua-qz1f8l29\",\"method\":\"GetTask\",\"params\":{\"id\":\"a83581bd-6d55-4b72-a4b6-48f8e68e8277\",\"historyLength\":0}}",
+        "bytes": 138,
+        "sha256": "d46230cd6511c2b4fcbb5ffa681386bb2a1d3ed7ed676c9bbee4d5797ef774b4"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"rpc-mx526nua-qz1f8l29\",\"result\":{\"id\":\"a83581bd-6d55-4b72-a4b6-48f8e68e8277\",\"contextId\":\"7104c936-6e91-4377-ab7e-61d0e5cfa02a\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"timestamp\":\"2026-12-01T18:57:08.144Z\"},\"artifacts\":[{\"artifactId\":\"a208ff6c-ebe6-46b2-b7e1-47bfa42020c3\",\"name\":\"file\",\"parts\":[{\"url\":\"https://example.invalid/files/report.pdf\",\"filename\":\"report.pdf\",\"mediaType\":\"application/pdf\"}]}]}}",
+        "bytes": 430,
+        "sha256": "94d5d037d6dc0e9d32ded0a705c0ab9356ecaf9595aea80bdf475a47ed9dae39"
+      }
+    },
+    {
+      "role": "mcp_stdio_response",
+      "utc": "2026-12-01T18:57:08.149Z",
+      "request": null,
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":61,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":\\\"rpc-mx526nua-qz1f8l29\\\",\\\"result\\\":{\\\"id\\\":\\\"a83581bd-6d55-4b72-a4b6-48f8e68e8277\\\",\\\"contextId\\\":\\\"7104c936-6e91-4377-ab7e-61d0e5cfa02a\\\",\\\"status\\\":{\\\"state\\\":\\\"TASK_STATE_COMPLETED\\\",\\\"timestamp\\\":\\\"2026-12-01T18:57:08.144Z\\\"},\\\"artifacts\\\":[{\\\"artifactId\\\":\\\"a208ff6c-ebe6-46b2-b7e1-47bfa42020c3\\\",\\\"name\\\":\\\"file\\\",\\\"parts\\\":[{\\\"url\\\":\\\"https://example.invalid/files/report.pdf\\\",\\\"filename\\\":\\\"report.pdf\\\",\\\"mediaType\\\":\\\"application/pdf\\\"}]}]}}\"}]}}",
+        "bytes": 556,
+        "sha256": "dd4104b13cb8f61d30405fb4ac44d55bd174feae551410086e92bcfb03fb5996"
+      }
+    }
+  ]
+}

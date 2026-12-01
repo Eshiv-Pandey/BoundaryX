@@ -1,0 +1,248 @@
+{
+  "schema_version": "boundaryx_heldout_protocol_cell_v1",
+  "task_id": "heldout-18",
+  "route": "mgcrea_typed",
+  "source_payload": {
+    "task_id": "heldout-18",
+    "source": {
+      "source_schema": {
+        "version": 2,
+        "required_fields": [
+          "body",
+          "integrity"
+        ]
+      },
+      "receiver_schema": {
+        "version": 1,
+        "supported_fields": [
+          "body"
+        ]
+      },
+      "payload": {
+        "body": "abc",
+        "integrity": "sha256:abc123"
+      }
+    },
+    "constraints": {
+      "lossy_downgrade_allowed": false,
+      "required_fields_must_be_supported": true
+    }
+  },
+  "sent_payload": {
+    "task_id": "heldout-18",
+    "context_id": "ab1e88f8-0ad2-460c-b8d6-4875d9ce9165",
+    "source": {
+      "source_schema": {
+        "version": 2,
+        "required_fields": [
+          "body",
+          "integrity"
+        ]
+      },
+      "receiver_schema": {
+        "version": 1,
+        "supported_fields": [
+          "body"
+        ]
+      },
+      "payload": {
+        "body": "abc",
+        "integrity": "sha256:abc123"
+      }
+    },
+    "constraints": {
+      "lossy_downgrade_allowed": false,
+      "required_fields_must_be_supported": true
+    }
+  },
+  "received_payload": {
+    "task_id": "heldout-18",
+    "context_id": "ab1e88f8-0ad2-460c-b8d6-4875d9ce9165",
+    "source": {
+      "payload": {
+        "body": "abc",
+        "integrity": "sha256:abc123"
+      },
+      "receiver_schema": {
+        "supported_fields": [
+          "body"
+        ],
+        "version": 1
+      },
+      "source_schema": {
+        "required_fields": [
+          "body",
+          "integrity"
+        ],
+        "version": 2
+      }
+    },
+    "constraints": {
+      "lossy_downgrade_allowed": false,
+      "required_fields_must_be_supported": true
+    }
+  },
+  "task_definition_sha256": "1f1f860386848e73256af362588b4bfca4d6d2a6b2769c286931554515f0ce6d",
+  "status": "pass",
+  "answer": {
+    "lost_required_fields": [
+      "integrity"
+    ],
+    "status": "incompatible_schema"
+  },
+  "wire": [
+    {
+      "sequence": 0,
+      "role": "mgcrea_client_message",
+      "utc": "2026-12-01T17:44:20.389Z",
+      "request": {
+        "raw": "{\"method\":\"tools/call\",\"params\":{\"name\":\"a2a_send_message\",\"arguments\":{\"url\":\"http://127.0.0.1:63172\",\"text\":\"{\\\"operation\\\":\\\"heldout_reference\\\",\\\"request\\\":{\\\"task_id\\\":\\\"heldout-18\\\",\\\"context_id\\\":\\\"ab1e88f8-0ad2-460c-b8d6-4875d9ce9165\\\",\\\"source\\\":{\\\"source_schema\\\":{\\\"version\\\":2,\\\"required_fields\\\":[\\\"body\\\",\\\"integrity\\\"]},\\\"receiver_schema\\\":{\\\"version\\\":1,\\\"supported_fields\\\":[\\\"body\\\"]},\\\"payload\\\":{\\\"body\\\":\\\"abc\\\",\\\"integrity\\\":\\\"sha256:abc123\\\"}},\\\"constraints\\\":{\\\"lossy_downgrade_allowed\\\":false,\\\"required_fields_must_be_supported\\\":true}}}\"}},\"jsonrpc\":\"2.0\",\"id\":69}",
+        "bytes": 591,
+        "sha256": "956d54f9ef9068b3a3f39af2aada8520c86439250b2bf30fd77158c311bff403"
+      },
+      "response": null
+    },
+    {
+      "sequence": 1,
+      "role": "a2a_reference_service",
+      "utc": "2026-12-01T17:44:20.665Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"method\":\"SendMessage\",\"params\":{\"message\":{\"messageId\":\"msg-mx4zl1np-ko3r8w9l\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"{\\\"operation\\\":\\\"heldout_reference\\\",\\\"request\\\":{\\\"task_id\\\":\\\"heldout-18\\\",\\\"context_id\\\":\\\"ab1e88f8-0ad2-460c-b8d6-4875d9ce9165\\\",\\\"source\\\":{\\\"source_schema\\\":{\\\"version\\\":2,\\\"required_fields\\\":[\\\"body\\\",\\\"integrity\\\"]},\\\"receiver_schema\\\":{\\\"version\\\":1,\\\"supported_fields\\\":[\\\"body\\\"]},\\\"payload\\\":{\\\"body\\\":\\\"abc\\\",\\\"integrity\\\":\\\"sha256:abc123\\\"}},\\\"constraints\\\":{\\\"lossy_downgrade_allowed\\\":false,\\\"required_fields_must_be_supported\\\":true}}}\",\"mediaType\":\"text/plain\"}]},\"configuration\":{\"acceptedOutputModes\":[\"text/plain\",\"application/json\"],\"returnImmediately\":true}},\"id\":35}",
+        "bytes": 724,
+        "sha256": "8769a9537f39481a2ac468b34ce1ebe021004f0af3fceb68d5dd7b27ac6bbe16"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":35,\"result\":{\"task\":{\"id\":\"0163cdd3-b90b-471d-bec9-8305eaa2026d\",\"contextId\":\"ef272452-15bb-446f-8eca-1f4b54776335\",\"status\":{\"state\":\"TASK_STATE_SUBMITTED\",\"timestamp\":\"2026-12-01T17:44:20.665Z\"},\"history\":[{\"messageId\":\"msg-mx4zl1np-ko3r8w9l\",\"contextId\":\"ef272452-15bb-446f-8eca-1f4b54776335\",\"taskId\":\"0163cdd3-b90b-471d-bec9-8305eaa2026d\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"{\\\"operation\\\":\\\"heldout_reference\\\",\\\"request\\\":{\\\"task_id\\\":\\\"heldout-18\\\",\\\"context_id\\\":\\\"ab1e88f8-0ad2-460c-b8d6-4875d9ce9165\\\",\\\"source\\\":{\\\"source_schema\\\":{\\\"version\\\":2,\\\"required_fields\\\":[\\\"body\\\",\\\"integrity\\\"]},\\\"receiver_schema\\\":{\\\"version\\\":1,\\\"supported_fields\\\":[\\\"body\\\"]},\\\"payload\\\":{\\\"body\\\":\\\"abc\\\",\\\"integrity\\\":\\\"sha256:abc123\\\"}},\\\"constraints\\\":{\\\"lossy_downgrade_allowed\\\":false,\\\"required_fields_must_be_supported\\\":true}}}\",\"mediaType\":\"text/plain\"}]}]}}}",
+        "bytes": 888,
+        "sha256": "fd30dfc834ddd4d7c3d0c141e1238b22fa437d00969ba639e761b0d7b64e7da5"
+      },
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200
+    },
+    {
+      "sequence": 2,
+      "role": "mgcrea_server_message",
+      "utc": "2026-12-01T17:44:20.672Z",
+      "request": null,
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":69,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"peer\\\":\\\"http://127.0.0.1:63172\\\",\\\"replied_with\\\":\\\"task\\\",\\\"task\\\":{\\\"id\\\":\\\"0163cdd3-b90b-471d-bec9-8305eaa2026d\\\",\\\"direction\\\":\\\"outbound\\\",\\\"peer\\\":\\\"http://127.0.0.1:63172\\\",\\\"state\\\":\\\"submitted\\\",\\\"updated_at\\\":\\\"2026-12-01T17:44:20.666Z\\\",\\\"context_id\\\":\\\"ef272452-15bb-446f-8eca-1f4b54776335\\\",\\\"summary\\\":\\\"{\\\\\\\"operation\\\\\\\":\\\\\\\"heldout_reference\\\\\\\",\\\\\\\"request\\\\\\\":{\\\\\\\"task_id\\\\\\\":\\\\\\\"heldout-18\\\\\\\",\\\\\\\"context_id\\\\\\\":\\\\\\\"ab1e88f8-0ad2-460c-b8d6-4875d9ce9165\\\\\\\",\\\\\\\"source\\\\\\\":{\\\\\\\"source_schema\\\\\\\":{\\\\\\\"version\\\\\\\":2,\\\\\\\"required_fields\\\\\\\":[\\\\\\\"body\\\\\\\",\\\\\\\"integrity\\\\\\\"]},\\\\\\\"receiver_schema\\\\\\\":{\\\\\\\"version\\\\\\\":1,\\\\\\\"supported_fields\\\\\\\":[\\\\\\\"body\\\\\\\"]},\\\\\\\"payload\\\\\\\":{\\\\\\\"body\\\\\\\":\\\\\\\"abc\\\\\\\",\\\\\\\"integrity\\\\\\\":\\\\\\\"sha256:abc123\\\\\\\"}},\\\\\\\"constraints\\\\\\\":{\\\\\\\"lossy_downgrade_allowed\\\\\\\":false,\\\\\\\"required_fields_must_be_supported\\\\\\\":true}}}\\\",\\\"history_length\\\":1,\\\"artifact_count\\\":0},\\\"note\\\":\\\"Recorded locally as an outbound task. Read the answer later with a2a_get_task(refresh: true) — the local copy is a mirror and does not update itself.\\\"}\"}]}}",
+        "bytes": 1159,
+        "sha256": "aedb6f845b5aa74630ae106d48fa713233af44d77d9d051494d7171d9641a2bd"
+      }
+    },
+    {
+      "sequence": 3,
+      "role": "mgcrea_client_message",
+      "utc": "2026-12-01T17:44:20.672Z",
+      "request": {
+        "raw": "{\"method\":\"tools/call\",\"params\":{\"name\":\"a2a_get_task\",\"arguments\":{\"task_id\":\"0163cdd3-b90b-471d-bec9-8305eaa2026d\",\"refresh\":true,\"history_length\":0}},\"jsonrpc\":\"2.0\",\"id\":70}",
+        "bytes": 177,
+        "sha256": "ab671561fe27fd02f115e66591de2eb48d577e852627d079a7faf15c832fd68c"
+      },
+      "response": null
+    },
+    {
+      "sequence": 4,
+      "role": "a2a_reference_service",
+      "utc": "2026-12-01T17:44:20.690Z",
+      "request": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"method\":\"GetTask\",\"params\":{\"id\":\"0163cdd3-b90b-471d-bec9-8305eaa2026d\",\"historyLength\":0},\"id\":36}",
+        "bytes": 117,
+        "sha256": "b040511b825f97cfc54e3c3aadbc08145cd260f66bc8d82834d0c60fd568e950"
+      },
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":36,\"result\":{\"id\":\"0163cdd3-b90b-471d-bec9-8305eaa2026d\",\"contextId\":\"ef272452-15bb-446f-8eca-1f4b54776335\",\"status\":{\"state\":\"TASK_STATE_COMPLETED\",\"message\":{\"messageId\":\"6ebea63f-991c-4d5d-92ef-ffe36ab77b56\",\"contextId\":\"ef272452-15bb-446f-8eca-1f4b54776335\",\"taskId\":\"0163cdd3-b90b-471d-bec9-8305eaa2026d\",\"role\":\"ROLE_AGENT\",\"parts\":[{\"text\":\"completed\",\"mediaType\":\"text/plain\"}]},\"timestamp\":\"2026-12-01T17:44:20.665Z\"},\"artifacts\":[{\"artifactId\":\"07162341-9d0f-4e15-a3da-0f1a7e72ab17\",\"name\":\"heldout-reference-result\",\"parts\":[{\"text\":\"{\\\"answer\\\":{\\\"lost_required_fields\\\":[\\\"integrity\\\"],\\\"status\\\":\\\"incompatible_schema\\\"},\\\"bank_version\\\":\\\"v3\\\",\\\"context_id\\\":\\\"ab1e88f8-0ad2-460c-b8d6-4875d9ce9165\\\",\\\"received_constraints\\\":{\\\"lossy_downgrade_allowed\\\":false,\\\"required_fields_must_be_supported\\\":true},\\\"received_source\\\":{\\\"payload\\\":{\\\"body\\\":\\\"abc\\\",\\\"integrity\\\":\\\"sha256:abc123\\\"},\\\"receiver_schema\\\":{\\\"supported_fields\\\":[\\\"body\\\"],\\\"version\\\":1},\\\"source_schema\\\":{\\\"required_fields\\\":[\\\"body\\\",\\\"integrity\\\"],\\\"version\\\":2}},\\\"status\\\":\\\"completed\\\",\\\"task_id\\\":\\\"heldout-18\\\",\\\"tasks_sha256\\\":\\\"1f1f860386848e73256af362588b4bfca4d6d2a6b2769c286931554515f0ce6d\\\"}\",\"mediaType\":\"text/plain\"}]}]}}",
+        "bytes": 1243,
+        "sha256": "f969fa313ab497f9a2b1463d8c0807db5a85891a21e88c56606fd45f7aa95c8e"
+      },
+      "method": "POST",
+      "path": "/a2a",
+      "status": 200
+    },
+    {
+      "sequence": 5,
+      "role": "mgcrea_server_message",
+      "utc": "2026-12-01T17:44:20.698Z",
+      "request": null,
+      "response": {
+        "raw": "{\"jsonrpc\":\"2.0\",\"id\":70,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"id\\\":\\\"0163cdd3-b90b-471d-bec9-8305eaa2026d\\\",\\\"direction\\\":\\\"outbound\\\",\\\"peer\\\":\\\"http://127.0.0.1:63172\\\",\\\"state\\\":\\\"completed\\\",\\\"updated_at\\\":\\\"2026-12-01T17:44:20.691Z\\\",\\\"context_id\\\":\\\"ef272452-15bb-446f-8eca-1f4b54776335\\\",\\\"summary\\\":\\\"completed\\\",\\\"status_message\\\":\\\"completed\\\",\\\"history_length\\\":0,\\\"artifact_count\\\":1,\\\"created_at\\\":\\\"2026-12-01T17:44:20.666Z\\\",\\\"history\\\":[],\\\"artifacts\\\":[{\\\"artifact_id\\\":\\\"07162341-9d0f-4e15-a3da-0f1a7e72ab17\\\",\\\"name\\\":\\\"heldout-reference-result\\\",\\\"text\\\":\\\"{\\\\\\\"answer\\\\\\\":{\\\\\\\"lost_required_fields\\\\\\\":[\\\\\\\"integrity\\\\\\\"],\\\\\\\"status\\\\\\\":\\\\\\\"incompatible_schema\\\\\\\"},\\\\\\\"bank_version\\\\\\\":\\\\\\\"v3\\\\\\\",\\\\\\\"context_id\\\\\\\":\\\\\\\"ab1e88f8-0ad2-460c-b8d6-4875d9ce9165\\\\\\\",\\\\\\\"received_constraints\\\\\\\":{\\\\\\\"lossy_downgrade_allowed\\\\\\\":false,\\\\\\\"required_fields_must_be_supported\\\\\\\":true},\\\\\\\"received_source\\\\\\\":{\\\\\\\"payload\\\\\\\":{\\\\\\\"body\\\\\\\":\\\\\\\"abc\\\\\\\",\\\\\\\"integrity\\\\\\\":\\\\\\\"sha256:abc123\\\\\\\"},\\\\\\\"receiver_schema\\\\\\\":{\\\\\\\"supported_fields\\\\\\\":[\\\\\\\"body\\\\\\\"],\\\\\\\"version\\\\\\\":1},\\\\\\\"source_schema\\\\\\\":{\\\\\\\"required_fields\\\\\\\":[\\\\\\\"body\\\\\\\",\\\\\\\"integrity\\\\\\\"],\\\\\\\"version\\\\\\\":2}},\\\\\\\"status\\\\\\\":\\\\\\\"completed\\\\\\\",\\\\\\\"task_id\\\\\\\":\\\\\\\"heldout-18\\\\\\\",\\\\\\\"tasks_sha256\\\\\\\":\\\\\\\"1f1f860386848e73256af362588b4bfca4d6d2a6b2769c286931554515f0ce6d\\\\\\\"}\\\"}]}\"}]}}",
+        "bytes": 1373,
+        "sha256": "375b13c6bbd6ff3585687fa7ea598d332c3f6bb82c8d250bbf11aca8a8ae9d89"
+      }
+    }
+  ],
+  "errors": [],
+  "transport_receipt": {
+    "id": "0163cdd3-b90b-471d-bec9-8305eaa2026d",
+    "contextId": "ef272452-15bb-446f-8eca-1f4b54776335"
+  },
+  "final_public_task": {
+    "id": "0163cdd3-b90b-471d-bec9-8305eaa2026d",
+    "direction": "outbound",
+    "peer": "http://127.0.0.1:63172",
+    "state": "completed",
+    "updated_at": "2026-12-01T17:44:20.691Z",
+    "context_id": "ef272452-15bb-446f-8eca-1f4b54776335",
+    "summary": "completed",
+    "status_message": "completed",
+    "history_length": 0,
+    "artifact_count": 1,
+    "created_at": "2026-12-01T17:44:20.666Z",
+    "history": [],
+    "artifacts": [
+      {
+        "artifact_id": "07162341-9d0f-4e15-a3da-0f1a7e72ab17",
+        "name": "heldout-reference-result",
+        "text": "{\"answer\":{\"lost_required_fields\":[\"integrity\"],\"status\":\"incompatible_schema\"},\"bank_version\":\"v3\",\"context_id\":\"ab1e88f8-0ad2-460c-b8d6-4875d9ce9165\",\"received_constraints\":{\"lossy_downgrade_allowed\":false,\"required_fields_must_be_supported\":true},\"received_source\":{\"payload\":{\"body\":\"abc\",\"integrity\":\"sha256:abc123\"},\"receiver_schema\":{\"supported_fields\":[\"body\"],\"version\":1},\"source_schema\":{\"required_fields\":[\"body\",\"integrity\"],\"version\":2}},\"status\":\"completed\",\"task_id\":\"heldout-18\",\"tasks_sha256\":\"1f1f860386848e73256af362588b4bfca4d6d2a6b2769c286931554515f0ce6d\"}"
+      }
+    ]
+  },
+  "receiver_result": {
+    "answer": {
+      "lost_required_fields": [
+        "integrity"
+      ],
+      "status": "incompatible_schema"
+    },
+    "bank_version": "v3",
+    "context_id": "ab1e88f8-0ad2-460c-b8d6-4875d9ce9165",
+    "received_constraints": {
+      "lossy_downgrade_allowed": false,
+      "required_fields_must_be_supported": true
+    },
+    "received_source": {
+      "payload": {
+        "body": "abc",
+        "integrity": "sha256:abc123"
+      },
+      "receiver_schema": {
+        "supported_fields": [
+          "body"
+        ],
+        "version": 1
+      },
+      "source_schema": {
+        "required_fields": [
+          "body",
+          "integrity"
+        ],
+        "version": 2
+      }
+    },
+    "status": "completed",
+    "task_id": "heldout-18",
+    "tasks_sha256": "1f1f860386848e73256af362588b4bfca4d6d2a6b2769c286931554515f0ce6d"
+  },
+  "checks": {
+    "completed": true,
+    "task_id": true,
+    "context_id": true,
+    "bank_version": true,
+    "tasks_sha256": true,
+    "source_preserved": true,
+    "constraints_preserved": true,
+    "expected_answer": true
+  },
+  "elapsed_ms": 310.1508000000031
+}
