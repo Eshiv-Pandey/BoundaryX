@@ -8,9 +8,10 @@ from pathlib import Path
 import sys
 
 from boundaryx.adapters.routes import ROUTES
-from boundaryx.core.evidence import EvidenceError, verify_manifest
+from boundaryx.core.evidence import EvidenceError, digest, read, verify_manifest
 from boundaryx.execution.process import execute
 from boundaryx.tasks.contracts import heldout_status
+from boundaryx.tasks.heldout_reference import solve as solve_heldout_reference
 from boundaryx.verification.independent import report
 
 
@@ -19,6 +20,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("routes")
     sub.add_parser("heldout-status")
+    reference = sub.add_parser("heldout-reference", help="Compute one deterministic reference answer; this is not an evaluation")
+    reference.add_argument("task_id")
     verify = sub.add_parser("verify-independent")
     for kind in ("diagnostics", "protocol", "artifacts"):
         verify.add_argument("--" + kind, type=Path)
@@ -36,7 +39,30 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "routes":
             print(json.dumps([asdict(r) for r in ROUTES], indent=2))
         elif args.command == "heldout-status":
-            print(json.dumps(heldout_status(root / "benchmarks/heldout/v2"), indent=2))
+            current = read(root / "benchmarks/heldout/CURRENT.json")
+            version = current["version"]
+            status = heldout_status(root / "benchmarks/heldout" / version)
+            status["bank_version"] = version
+            status["ai_review_status"] = current.get("ai_review_status", "Not recorded")
+            status["owner_review_exception"] = current.get("review_exception", "None")
+            print(json.dumps(status, indent=2))
+        elif args.command == "heldout-reference":
+            current = read(root / "benchmarks/heldout/CURRENT.json")
+            bank_root = root / "benchmarks/heldout" / current["version"]
+            verify_manifest(bank_root)
+            task_bytes = (bank_root / "tasks.json").read_bytes()
+            expected_hash = read(bank_root / "freeze.json")["tasks_sha256"]
+            if digest(task_bytes) != expected_hash or current.get("tasks_sha256") != expected_hash:
+                raise EvidenceError("Selected held-out task bank does not match its frozen hash")
+            bank = json.loads(task_bytes)
+            task = next((item for item in bank["tasks"] if item.get("id") == args.task_id), None)
+            if task is None:
+                raise EvidenceError(f"Unknown task ID in selected bank: {args.task_id}")
+            print(json.dumps({"schema_version": "boundaryx_reference_answer_v1",
+                              "mode": "deterministic_reference_only_not_evaluation",
+                              "bank_version": current["version"], "tasks_sha256": expected_hash,
+                              "task_id": args.task_id, "answer": solve_heldout_reference(task)},
+                             ensure_ascii=False, indent=2, allow_nan=False))
         elif args.command == "manifest":
             print(json.dumps({"status": "Completed", "verified_files": verify_manifest(args.bundle)}))
         elif args.command == "verify-independent":
