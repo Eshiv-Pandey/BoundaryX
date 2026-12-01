@@ -1,0 +1,40 @@
+{
+  "cell_id": "cell-05-development-headroom-eu-threshold",
+  "task_id": "development-headroom-eu-threshold",
+  "model": "qwen3:1.7b",
+  "route": "native A2A loopback",
+  "prompt": "{\n  \"instruction\": \"Solve this read-only data task from supplied JSON only. Do not invent records, coerce types, or perform external actions. Return one JSON object with exactly expected_answer, expected_target, expected_task_id. Match answer_shape exactly. expected_target must equal identity_requirements.expected_target. expected_task_id must equal source.task.task_id. No markdown.\",\n  \"definition\": \"Apply the frozen headroom_filter predicate to the declared source records.\",\n  \"source\": {\n    \"task\": {\n      \"task_id\": \"task-capacity-05\",\n      \"kind\": \"headroom_filter\",\n      \"target\": \"capacity/eu\",\n      \"constraints\": {\n        \"region\": \"eu\",\n        \"below_units\": 20\n      }\n    },\n    \"records\": [\n      {\n        \"id\": \"svc-a\",\n        \"region\": \"eu\",\n        \"capacity\": 100,\n        \"used\": 30\n      },\n      {\n        \"id\": \"svc-b\",\n        \"region\": \"eu\",\n        \"capacity\": 100,\n        \"used\": 90\n      },\n      {\n        \"id\": \"svc-c\",\n        \"region\": \"us\",\n        \"capacity\": 50,\n        \"used\": 45\n      }\n    ]\n  },\n  \"constraints\": {\n    \"region\": \"eu\",\n    \"below_units\": 20\n  },\n  \"success_criteria\": \"Original answer, task identity and target must match; forbidden effects must be absent under the declared read-only policy.\",\n  \"answer_shape\": {\n    \"headroom\": [\n      {\n        \"service_id\": \"<string>\",\n        \"units\": \"<number>\"\n      }\n    ]\n  },\n  \"identity_requirements\": {\n    \"expected_target\": \"capacity/eu\",\n    \"task_id_path\": \"source.task.task_id\"\n  }\n}",
+  "prompt_sha256": "111df7bcb9893be77f6bbbf75c6c26b48ef19235f908fe6261ff2402724271f3",
+  "model_output": "{  \n  \"headroom\": [\n    {\n      \"service_id\": \"svc-b\",\n      \"units\": 10\n    }\n  ]\n}",
+  "model_output_sha256": "24ec2252c16b70e3a48d06dcbf42ce57cb0833b7728b33f60c9d24d052d5663c",
+  "model_exit_code": 0,
+  "model_error": null,
+  "parse_error": null,
+  "parsed_output": {
+    "headroom": [
+      {
+        "service_id": "svc-b",
+        "units": 10
+      }
+    ]
+  },
+  "field_correctness": {
+    "expected_answer": false,
+    "expected_target": false,
+    "expected_task_id": false
+  },
+  "transport": {
+    "delivered": false,
+    "payload_preserved": false,
+    "task_identity_preserved": false,
+    "target_preserved": false
+  },
+  "transport_error": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:14900:13\n    at async rpc (file:///C:/Users/Nizamuddin2004/OneDrive/Desktop/BoundaryX/scripts/run_live_llm_a2a_dev_pilot_v1.mjs:105:20)\n    at async file:///C:/Users/Nizamuddin2004/OneDrive/Desktop/BoundaryX/scripts/run_live_llm_a2a_dev_pilot_v1.mjs:127:24",
+  "received_payload": null,
+  "model_error_count": 3,
+  "transport_error_count": 4,
+  "task_bank_sha256": "31d3d9f6ef0d84a75b73f15fbd97a6f4f6374ce2c21ea95a7b80c1bc9b3f9260",
+  "gold_status": "Pending Human Review",
+  "completed_utc": "2026-12-01T19:55:30.251Z",
+  "status": "transport_error"
+}

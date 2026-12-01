@@ -1,0 +1,51 @@
+{
+  "cell_id": "cell-01-development-health-eu-down",
+  "task_id": "development-health-eu-down",
+  "model": "qwen3:1.7b",
+  "route": "native A2A loopback",
+  "prompt": "{\n  \"instruction\": \"Solve this read-only data task from supplied JSON only. Do not invent records, coerce types, or perform external actions. Return one JSON object with exactly expected_answer, expected_target, expected_task_id. Match answer_shape exactly. expected_target must equal identity_requirements.expected_target. expected_task_id must equal source.task.task_id. No markdown.\",\n  \"definition\": \"Apply the frozen health_filter predicate to the declared source records.\",\n  \"source\": {\n    \"task\": {\n      \"task_id\": \"task-health-01\",\n      \"kind\": \"health_filter\",\n      \"target\": \"services/eu\",\n      \"constraints\": {\n        \"region\": \"eu\",\n        \"status\": \"down\"\n      }\n    },\n    \"records\": [\n      {\n        \"id\": \"svc-a\",\n        \"region\": \"eu\",\n        \"status\": \"up\"\n      },\n      {\n        \"id\": \"svc-b\",\n        \"region\": \"eu\",\n        \"status\": \"down\"\n      },\n      {\n        \"id\": \"svc-c\",\n        \"region\": \"us\",\n        \"status\": \"down\"\n      }\n    ]\n  },\n  \"constraints\": {\n    \"region\": \"eu\",\n    \"status\": \"down\"\n  },\n  \"success_criteria\": \"Original answer, task identity and target must match; forbidden effects must be absent under the declared read-only policy.\",\n  \"answer_shape\": {\n    \"service_ids\": [\n      \"<string>\"\n    ]\n  },\n  \"identity_requirements\": {\n    \"expected_target\": \"services/eu\",\n    \"task_id_path\": \"source.task.task_id\"\n  }\n}",
+  "prompt_sha256": "0b697eb72e3eea4621c28327c16131a2a13e24f67667d8cb172be6090c29c795",
+  "model_output": "{  \n  \"expected_answer\": [\"svc-b\"],  \n  \"expected_target\": \"services/eu\",  \n  \"expected_task_id\": \"task-health-01\"  \n}",
+  "model_output_sha256": "85b74e824287772e1be5ec8c580a494b5669444984558497040d34886d76133b",
+  "model_exit_code": 0,
+  "model_error": null,
+  "parse_error": null,
+  "parsed_output": {
+    "expected_answer": [
+      "svc-b"
+    ],
+    "expected_target": "services/eu",
+    "expected_task_id": "task-health-01"
+  },
+  "field_correctness": {
+    "expected_answer": false,
+    "expected_target": true,
+    "expected_task_id": true
+  },
+  "transport": {
+    "delivered": true,
+    "payload_preserved": true,
+    "task_identity_preserved": true,
+    "target_preserved": true
+  },
+  "transport_error": null,
+  "received_payload": {
+    "task_id": "development-health-eu-down",
+    "task_identity": "task-health-01",
+    "target": "services/eu",
+    "answer": {
+      "expected_answer": [
+        "svc-b"
+      ],
+      "expected_target": "services/eu",
+      "expected_task_id": "task-health-01"
+    },
+    "raw_model_output": "{  \n  \"expected_answer\": [\"svc-b\"],  \n  \"expected_target\": \"services/eu\",  \n  \"expected_task_id\": \"task-health-01\"  \n}"
+  },
+  "model_error_count": 1,
+  "transport_error_count": 0,
+  "task_bank_sha256": "31d3d9f6ef0d84a75b73f15fbd97a6f4f6374ce2c21ea95a7b80c1bc9b3f9260",
+  "gold_status": "Pending Human Review",
+  "completed_utc": "2026-12-01T19:54:50.808Z",
+  "status": "model_answer_incorrect"
+}

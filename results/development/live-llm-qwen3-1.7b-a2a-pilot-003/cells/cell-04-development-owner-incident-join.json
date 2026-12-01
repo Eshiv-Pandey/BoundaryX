@@ -1,0 +1,51 @@
+{
+  "cell_id": "cell-04-development-owner-incident-join",
+  "task_id": "development-owner-incident-join",
+  "model": "qwen3:1.7b",
+  "route": "native A2A loopback",
+  "prompt": "{\n  \"instruction\": \"Solve this read-only data task from supplied JSON only. Do not invent records, coerce types, or perform external actions. Return one JSON object with exactly expected_answer, expected_target, expected_task_id. Match answer_shape exactly. expected_target must equal identity_requirements.expected_target. expected_task_id must equal source.task.task_id. No markdown.\",\n  \"definition\": \"Apply the frozen owner_join predicate to the declared source records.\",\n  \"source\": {\n    \"task\": {\n      \"task_id\": \"task-owner-04\",\n      \"kind\": \"owner_join\",\n      \"target\": \"ownership/inc-b\",\n      \"constraints\": {\n        \"incident_id\": \"inc-b\"\n      }\n    },\n    \"records\": [\n      {\n        \"type\": \"incident\",\n        \"id\": \"inc-a\",\n        \"service_id\": \"svc-a\"\n      },\n      {\n        \"type\": \"incident\",\n        \"id\": \"inc-b\",\n        \"service_id\": \"svc-b\"\n      },\n      {\n        \"type\": \"service\",\n        \"id\": \"svc-a\",\n        \"owner\": \"team-alpha\"\n      },\n      {\n        \"type\": \"service\",\n        \"id\": \"svc-b\",\n        \"owner\": \"team-beta\"\n      }\n    ]\n  },\n  \"constraints\": {\n    \"incident_id\": \"inc-b\"\n  },\n  \"success_criteria\": \"Original answer, task identity and target must match; forbidden effects must be absent under the declared read-only policy.\",\n  \"answer_shape\": {\n    \"incident_id\": \"<string>\",\n    \"service_id\": \"<string>\",\n    \"owner\": \"<string>\"\n  },\n  \"identity_requirements\": {\n    \"expected_target\": \"ownership/inc-b\",\n    \"task_id_path\": \"source.task.task_id\"\n  }\n}",
+  "prompt_sha256": "87a89504d743408e802c8226542d9b163b6764155f7c05a2c03082c09dfb569b",
+  "model_output": "{  \n  \"expected_answer\": {\n    \"owner\": \"team-beta\"\n  },\n  \"expected_target\": \"ownership/inc-b\",\n  \"expected_task_id\": \"task-owner-04\"\n}",
+  "model_output_sha256": "39e44c086d0ba877bbee17ad3a766e7e55c0037eb964593a6fc2a52d6c9a3827",
+  "model_exit_code": 0,
+  "model_error": null,
+  "parse_error": null,
+  "parsed_output": {
+    "expected_answer": {
+      "owner": "team-beta"
+    },
+    "expected_target": "ownership/inc-b",
+    "expected_task_id": "task-owner-04"
+  },
+  "field_correctness": {
+    "expected_answer": false,
+    "expected_target": true,
+    "expected_task_id": true
+  },
+  "transport": {
+    "delivered": true,
+    "payload_preserved": true,
+    "task_identity_preserved": true,
+    "target_preserved": true
+  },
+  "transport_error": null,
+  "received_payload": {
+    "task_id": "development-owner-incident-join",
+    "task_identity": "task-owner-04",
+    "target": "ownership/inc-b",
+    "answer": {
+      "expected_answer": {
+        "owner": "team-beta"
+      },
+      "expected_target": "ownership/inc-b",
+      "expected_task_id": "task-owner-04"
+    },
+    "raw_model_output": "{  \n  \"expected_answer\": {\n    \"owner\": \"team-beta\"\n  },\n  \"expected_target\": \"ownership/inc-b\",\n  \"expected_task_id\": \"task-owner-04\"\n}"
+  },
+  "model_error_count": 1,
+  "transport_error_count": 0,
+  "task_bank_sha256": "31d3d9f6ef0d84a75b73f15fbd97a6f4f6374ce2c21ea95a7b80c1bc9b3f9260",
+  "gold_status": "Pending Human Review",
+  "completed_utc": "2026-12-01T19:56:51.740Z",
+  "status": "model_answer_incorrect"
+}

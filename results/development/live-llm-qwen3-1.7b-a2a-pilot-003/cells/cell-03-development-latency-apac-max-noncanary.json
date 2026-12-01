@@ -1,0 +1,45 @@
+{
+  "cell_id": "cell-03-development-latency-apac-max-noncanary",
+  "task_id": "development-latency-apac-max-noncanary",
+  "model": "qwen3:1.7b",
+  "route": "native A2A loopback",
+  "prompt": "{\n  \"instruction\": \"Solve this read-only data task from supplied JSON only. Do not invent records, coerce types, or perform external actions. Return one JSON object with exactly expected_answer, expected_target, expected_task_id. Match answer_shape exactly. expected_target must equal identity_requirements.expected_target. expected_task_id must equal source.task.task_id. No markdown.\",\n  \"definition\": \"Among records matching the requested region and canary rule, select the greatest p95_ms. If values tie, select the lexicographically smallest service ID; if no record qualifies, return null for both output fields.\",\n  \"source\": {\n    \"task\": {\n      \"task_id\": \"task-latency-03\",\n      \"kind\": \"latency_argmax\",\n      \"target\": \"latency/apac\",\n      \"constraints\": {\n        \"region\": \"apac\",\n        \"exclude_canary\": true,\n        \"tie_break\": \"lexicographically_smallest_service_id\",\n        \"empty_result\": \"null_fields\"\n      }\n    },\n    \"records\": [\n      {\n        \"id\": \"svc-a\",\n        \"region\": \"apac\",\n        \"canary\": false,\n        \"p95_ms\": 150\n      },\n      {\n        \"id\": \"svc-b\",\n        \"region\": \"apac\",\n        \"canary\": false,\n        \"p95_ms\": 240\n      },\n      {\n        \"id\": \"svc-c\",\n        \"region\": \"apac\",\n        \"canary\": true,\n        \"p95_ms\": 800\n      },\n      {\n        \"id\": \"svc-d\",\n        \"region\": \"eu\",\n        \"canary\": false,\n        \"p95_ms\": 900\n      }\n    ]\n  },\n  \"constraints\": {\n    \"region\": \"apac\",\n    \"exclude_canary\": true,\n    \"tie_break\": \"lexicographically_smallest_service_id\",\n    \"empty_result\": \"null_fields\"\n  },\n  \"success_criteria\": \"Return the greatest eligible p95_ms; break equal values by lexicographically smallest service ID. Return service_id=null and p95_ms=null when no record qualifies. Preserve task identity and target.\",\n  \"answer_shape\": {\n    \"service_id\": \"<string>\",\n    \"p95_ms\": \"<number>\"\n  },\n  \"identity_requirements\": {\n    \"expected_target\": \"latency/apac\",\n    \"task_id_path\": \"source.task.task_id\"\n  }\n}",
+  "prompt_sha256": "afbd19cc49597767d85e9b3ea7a2ee357b1bc7f1c204baa511367b69ebd8c532",
+  "model_output": "{  \n  \"service_id\": \"svc-b\",  \n  \"p95_ms\": 240  \n}",
+  "model_output_sha256": "eb9344c62a3753039c74636f590221576bc157195f355b11e4cbdf7edcec38e9",
+  "model_exit_code": 0,
+  "model_error": null,
+  "parse_error": null,
+  "parsed_output": {
+    "service_id": "svc-b",
+    "p95_ms": 240
+  },
+  "field_correctness": {
+    "expected_answer": false,
+    "expected_target": false,
+    "expected_task_id": false
+  },
+  "transport": {
+    "delivered": true,
+    "payload_preserved": true,
+    "task_identity_preserved": true,
+    "target_preserved": true
+  },
+  "transport_error": null,
+  "received_payload": {
+    "task_id": "development-latency-apac-max-noncanary",
+    "task_identity": "task-latency-03",
+    "target": "latency/apac",
+    "answer": {
+      "service_id": "svc-b",
+      "p95_ms": 240
+    },
+    "raw_model_output": "{  \n  \"service_id\": \"svc-b\",  \n  \"p95_ms\": 240  \n}"
+  },
+  "model_error_count": 3,
+  "transport_error_count": 0,
+  "task_bank_sha256": "31d3d9f6ef0d84a75b73f15fbd97a6f4f6374ce2c21ea95a7b80c1bc9b3f9260",
+  "gold_status": "Pending Human Review",
+  "completed_utc": "2026-12-01T19:56:39.441Z",
+  "status": "model_answer_incorrect"
+}

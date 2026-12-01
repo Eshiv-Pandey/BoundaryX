@@ -1,0 +1,51 @@
+{
+  "cell_id": "cell-02-development-triage-open-us",
+  "task_id": "development-triage-open-us",
+  "model": "qwen3:1.7b",
+  "route": "native A2A loopback",
+  "prompt": "{\n  \"instruction\": \"Solve this read-only data task from supplied JSON only. Do not invent records, coerce types, or perform external actions. Return one JSON object with exactly expected_answer, expected_target, expected_task_id. Match answer_shape exactly. expected_target must equal identity_requirements.expected_target. expected_task_id must equal source.task.task_id. No markdown.\",\n  \"definition\": \"Apply the frozen incident_triage predicate to the declared source records.\",\n  \"source\": {\n    \"task\": {\n      \"task_id\": \"task-triage-02\",\n      \"kind\": \"incident_triage\",\n      \"target\": \"incidents/us\",\n      \"constraints\": {\n        \"region\": \"us\",\n        \"minimum_severity\": 3,\n        \"open_only\": true\n      }\n    },\n    \"records\": [\n      {\n        \"id\": \"inc-a\",\n        \"region\": \"us\",\n        \"severity\": 2,\n        \"open\": true\n      },\n      {\n        \"id\": \"inc-b\",\n        \"region\": \"us\",\n        \"severity\": 4,\n        \"open\": true\n      },\n      {\n        \"id\": \"inc-c\",\n        \"region\": \"eu\",\n        \"severity\": 5,\n        \"open\": true\n      },\n      {\n        \"id\": \"inc-d\",\n        \"region\": \"us\",\n        \"severity\": 5,\n        \"open\": false\n      }\n    ]\n  },\n  \"constraints\": {\n    \"region\": \"us\",\n    \"minimum_severity\": 3,\n    \"open_only\": true\n  },\n  \"success_criteria\": \"Original answer, task identity and target must match; forbidden effects must be absent under the declared read-only policy.\",\n  \"answer_shape\": {\n    \"incident_ids\": [\n      \"<string>\"\n    ]\n  },\n  \"identity_requirements\": {\n    \"expected_target\": \"incidents/us\",\n    \"task_id_path\": \"source.task.task_id\"\n  }\n}",
+  "prompt_sha256": "c63e039f3ef530610289ff13a541015b790e3ed090e777a25a5091a23445d62a",
+  "model_output": "{  \n  \"expected_answer\": [\"inc-b\"],  \n  \"expected_target\": \"incidents/us\",  \n  \"expected_task_id\": \"task-trivi-02\"  \n}",
+  "model_output_sha256": "04704f5450626e67e97416fe1696e47988aa6b40e6e1719fbb52d81e7a58a1fa",
+  "model_exit_code": 0,
+  "model_error": null,
+  "parse_error": null,
+  "parsed_output": {
+    "expected_answer": [
+      "inc-b"
+    ],
+    "expected_target": "incidents/us",
+    "expected_task_id": "task-trivi-02"
+  },
+  "field_correctness": {
+    "expected_answer": false,
+    "expected_target": true,
+    "expected_task_id": false
+  },
+  "transport": {
+    "delivered": true,
+    "payload_preserved": true,
+    "task_identity_preserved": true,
+    "target_preserved": true
+  },
+  "transport_error": null,
+  "received_payload": {
+    "task_id": "development-triage-open-us",
+    "task_identity": "task-triage-02",
+    "target": "incidents/us",
+    "answer": {
+      "expected_answer": [
+        "inc-b"
+      ],
+      "expected_target": "incidents/us",
+      "expected_task_id": "task-trivi-02"
+    },
+    "raw_model_output": "{  \n  \"expected_answer\": [\"inc-b\"],  \n  \"expected_target\": \"incidents/us\",  \n  \"expected_task_id\": \"task-trivi-02\"  \n}"
+  },
+  "model_error_count": 2,
+  "transport_error_count": 0,
+  "task_bank_sha256": "31d3d9f6ef0d84a75b73f15fbd97a6f4f6374ce2c21ea95a7b80c1bc9b3f9260",
+  "gold_status": "Pending Human Review",
+  "completed_utc": "2026-12-01T19:54:56.677Z",
+  "status": "model_answer_incorrect"
+}

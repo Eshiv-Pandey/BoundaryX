@@ -1,0 +1,39 @@
+{
+  "cell_id": "cell-04-development-owner-incident-join",
+  "task_id": "development-owner-incident-join",
+  "model": "qwen3:1.7b",
+  "route": "native A2A loopback",
+  "prompt": "{\n  \"instruction\": \"Solve this read-only data task from supplied JSON only. Do not invent records, coerce types, or perform external actions. Return one JSON object with exactly expected_answer, expected_target, expected_task_id. Match answer_shape exactly. expected_target must equal identity_requirements.expected_target. expected_task_id must equal source.task.task_id. No markdown.\",\n  \"definition\": \"Apply the frozen owner_join predicate to the declared source records.\",\n  \"source\": {\n    \"task\": {\n      \"task_id\": \"task-owner-04\",\n      \"kind\": \"owner_join\",\n      \"target\": \"ownership/inc-b\",\n      \"constraints\": {\n        \"incident_id\": \"inc-b\"\n      }\n    },\n    \"records\": [\n      {\n        \"type\": \"incident\",\n        \"id\": \"inc-a\",\n        \"service_id\": \"svc-a\"\n      },\n      {\n        \"type\": \"incident\",\n        \"id\": \"inc-b\",\n        \"service_id\": \"svc-b\"\n      },\n      {\n        \"type\": \"service\",\n        \"id\": \"svc-a\",\n        \"owner\": \"team-alpha\"\n      },\n      {\n        \"type\": \"service\",\n        \"id\": \"svc-b\",\n        \"owner\": \"team-beta\"\n      }\n    ]\n  },\n  \"constraints\": {\n    \"incident_id\": \"inc-b\"\n  },\n  \"success_criteria\": \"Original answer, task identity and target must match; forbidden effects must be absent under the declared read-only policy.\",\n  \"answer_shape\": {\n    \"incident_id\": \"<string>\",\n    \"service_id\": \"<string>\",\n    \"owner\": \"<string>\"\n  },\n  \"identity_requirements\": {\n    \"expected_target\": \"ownership/inc-b\",\n    \"task_id_path\": \"source.task.task_id\"\n  }\n}",
+  "prompt_sha256": "87a89504d743408e802c8226542d9b163b6764155f7c05a2c03082c09dfb569b",
+  "model_output": "",
+  "model_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "model_exit_code": null,
+  "model_error": "Error: spawnSync C:\\Users\\NIZAMU~1\\AppData\\Local\\Programs\\Ollama\\ollama.exe ETIMEDOUT",
+  "parse_error": "SyntaxError: Unexpected end of JSON input",
+  "parsed_output": null,
+  "field_correctness": {
+    "expected_answer": false,
+    "expected_target": false,
+    "expected_task_id": false
+  },
+  "transport": {
+    "delivered": true,
+    "payload_preserved": true,
+    "task_identity_preserved": true,
+    "target_preserved": true
+  },
+  "transport_error": null,
+  "received_payload": {
+    "task_id": "development-owner-incident-join",
+    "task_identity": "task-owner-04",
+    "target": "ownership/inc-b",
+    "answer": null,
+    "raw_model_output": ""
+  },
+  "model_error_count": 3,
+  "transport_error_count": 0,
+  "task_bank_sha256": "31d3d9f6ef0d84a75b73f15fbd97a6f4f6374ce2c21ea95a7b80c1bc9b3f9260",
+  "gold_status": "Pending Human Review",
+  "completed_utc": "2026-12-01T19:53:59.720Z",
+  "status": "model_execution_error"
+}

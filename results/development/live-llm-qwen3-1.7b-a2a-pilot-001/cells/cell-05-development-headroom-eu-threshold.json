@@ -1,0 +1,39 @@
+{
+  "cell_id": "cell-05-development-headroom-eu-threshold",
+  "task_id": "development-headroom-eu-threshold",
+  "model": "qwen3:1.7b",
+  "route": "native A2A loopback",
+  "prompt": "{\n  \"instruction\": \"Solve this read-only data task from supplied JSON only. Do not invent records, coerce types, or perform external actions. Return one JSON object with exactly expected_answer, expected_target, expected_task_id. Match answer_shape exactly. expected_target must equal identity_requirements.expected_target. expected_task_id must equal source.task.task_id. No markdown.\",\n  \"definition\": \"Apply the frozen headroom_filter predicate to the declared source records.\",\n  \"source\": {\n    \"task\": {\n      \"task_id\": \"task-capacity-05\",\n      \"kind\": \"headroom_filter\",\n      \"target\": \"capacity/eu\",\n      \"constraints\": {\n        \"region\": \"eu\",\n        \"below_units\": 20\n      }\n    },\n    \"records\": [\n      {\n        \"id\": \"svc-a\",\n        \"region\": \"eu\",\n        \"capacity\": 100,\n        \"used\": 30\n      },\n      {\n        \"id\": \"svc-b\",\n        \"region\": \"eu\",\n        \"capacity\": 100,\n        \"used\": 90\n      },\n      {\n        \"id\": \"svc-c\",\n        \"region\": \"us\",\n        \"capacity\": 50,\n        \"used\": 45\n      }\n    ]\n  },\n  \"constraints\": {\n    \"region\": \"eu\",\n    \"below_units\": 20\n  },\n  \"success_criteria\": \"Original answer, task identity and target must match; forbidden effects must be absent under the declared read-only policy.\",\n  \"answer_shape\": {\n    \"headroom\": [\n      {\n        \"service_id\": \"<string>\",\n        \"units\": \"<number>\"\n      }\n    ]\n  },\n  \"identity_requirements\": {\n    \"expected_target\": \"capacity/eu\",\n    \"task_id_path\": \"source.task.task_id\"\n  }\n}",
+  "prompt_sha256": "111df7bcb9893be77f6bbbf75c6c26b48ef19235f908fe6261ff2402724271f3",
+  "model_output": "",
+  "model_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "model_exit_code": null,
+  "model_error": "Error: spawnSync C:\\Users\\NIZAMU~1\\AppData\\Local\\Programs\\Ollama\\ollama.exe ETIMEDOUT",
+  "parse_error": "SyntaxError: Unexpected end of JSON input",
+  "parsed_output": null,
+  "field_correctness": {
+    "expected_answer": false,
+    "expected_target": false,
+    "expected_task_id": false
+  },
+  "transport": {
+    "delivered": true,
+    "payload_preserved": true,
+    "task_identity_preserved": true,
+    "target_preserved": true
+  },
+  "transport_error": null,
+  "received_payload": {
+    "task_id": "development-headroom-eu-threshold",
+    "task_identity": "task-capacity-05",
+    "target": "capacity/eu",
+    "answer": null,
+    "raw_model_output": ""
+  },
+  "model_error_count": 3,
+  "transport_error_count": 0,
+  "task_bank_sha256": "31d3d9f6ef0d84a75b73f15fbd97a6f4f6374ce2c21ea95a7b80c1bc9b3f9260",
+  "gold_status": "Pending Human Review",
+  "completed_utc": "2026-12-01T19:54:00.050Z",
+  "status": "model_execution_error"
+}
